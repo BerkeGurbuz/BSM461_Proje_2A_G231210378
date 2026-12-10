@@ -1,0 +1,25 @@
+OLCUM|Z8 d2 kafka mesaj|16839|mesaj|1|
+OLCUM|Z8 d2 kirli mesaj|40|mesaj|1|%0.24
+OLCUM|Z8 d2 tekrar mesaj (siparis_id+olay_zamani)|39|mesaj|1|%0.23
+OLCUM|Z8 d2 tekil gecerli olay|16760|olay|1|
+OLCUM|Z8 d2 gec olay (gecikme > 10 s)|5104|olay|1|%30.45; > 2 dk: 4843; > 30 dk: 0; en gec 30.0 dk
+── Kafka bölüm dağılımı (anahtar = urun_id) ──
+   bölüm 0: 3893 mesaj (%23.1)
+   bölüm 1: 7010 mesaj (%41.6)
+   bölüm 2: 5936 mesaj (%35.3)
+OLCUM|Z8 d2 en dolu bolum / ortalama|1.25|kat|1|3 bolum
+OLCUM|Z8 d2 A2 w30 sayilan olay|16760|olay|1|beklenen 16760 (tekil); eksik 0 (%0.000); fazla 0; ciro 58131720.28
+OLCUM|Z8 d2 A2 w2 sayilan olay|12491|olay|1|beklenen 16760 (tekil); eksik 4269 (%25.471); fazla 0; ciro 43350202.01
+OLCUM|Z8 d2 A2 w30_dedupsuz sayilan olay|16799|olay|1|beklenen 16760 (tekil); eksik -39 (%-0.233); fazla 39; ciro 58268981.36
+OLCUM|Z8 d2 A2 w30 hatali pencere x magaza|0|satir|1|toplam 160 satir
+OLCUM|Z8 d2 A1 stogu hatali urun|0|urun|1|500 urun; tabloda 20'nin altinda 12 urun
+OLCUM|Z8 d2 A1 dedup olmasaydi toplam stok sapmasi|116|adet|1|tum urunlerde |dogru - tekrarli| toplami
+OLCUM|Z8 d2 A1 uyari sayisi|29|uyari|1|26 farkli urun
+OLCUM|Z8 d2 A1 uyari gecikmesi p50 / p95 / max|10.5 / 23.2 / 26.5|s|1|uyari_zamani - urunun partideki son olayinin Kafka'ya ulasmasi; kart siniri 120 s
+── ilk 5 uyarı ──
+|urun_id|onceki_stok|stok|son_kafka_zamani       |uyari_zamani              |parti|gecikme_s        |
+|1      |67         |-68 |2026-12-07 15:49:59.274|2026-12-07 15:50:04.424193|1    |5.150192975997925|
+|13     |31         |12  |2026-12-07 15:49:59.274|2026-12-07 15:50:04.424193|1    |5.150192975997925|
+|39     |32         |6   |2026-12-07 15:50:27.31 |2026-12-07 15:50:35.06689 |2    |7.756890058517456|
+|26     |28         |18  |2026-12-07 15:50:25.307|2026-12-07 15:50:35.06689 |2    |9.759890079498291|
+|22     |40         |2   |2026-12-07 15:50:28.31 |2026-12-07 15:50:35.06689 |2    |6.756890058517456|

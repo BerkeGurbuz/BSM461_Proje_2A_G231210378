@@ -1,0 +1,5 @@
+yeniden baslatiliyor: 19:02:58
+AKIS BASLADI 16:03:08 ad=d3 sorgular=['a1_stok', 'a2_w30'] watermark=30 minutes tetik=30 seconds
+OLCUM|Z8 d3 a1_stok parti / girdi satiri / watermark ile dusen|12 / 10747 / 0|-|1|parti suresi ort 16.69 s, en cok 27.65 s; son durum satiri 14850
+OLCUM|Z8 d3 a2_w30 parti / girdi satiri / watermark ile dusen|12 / 10747 / 0|-|1|parti suresi ort 15.62 s, en cok 24.14 s; son durum satiri 14461
+AKIS DURDU 16:08:38

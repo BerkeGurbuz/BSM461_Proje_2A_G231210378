@@ -1,0 +1,22 @@
+Picked up JAVA_TOOL_OPTIONS: -XX:+IgnoreUnrecognizedVMOptions -XX:UseSVE=0
+CreateTime:1796651061444	7	{"olay_zamani": "2026-12-07T13:44:21.444Z", "siparis_id": "S000000001", "magaza_id": 13, "urun_id": 7, "adet": 4, "birim_fiyat": 1604.66, "tur": "satis"}
+CreateTime:1796651062444	75	{"olay_zamani": "2026-12-07T13:44:22.444Z", "siparis_id": "S000000009", "magaza_id": 9, "urun_id": 75, "adet": 1, "birim_fiyat": 1795.94, "tur": "satis"}
+CreateTime:1796651063445	7	{"olay_zamani": "2026-12-07T13:44:23.445Z", "siparis_id": "S000000014", "magaza_id": 15, "urun_id": 7, "adet": 2, "birim_fiyat": 1604.66, "tur": "satis"}
+CreateTime:1796651064445	367	{"olay_zamani": "2026-12-07T13:44:24.445Z", "siparis_id": "S000000019", "magaza_id": 1, "urun_id": 367, "adet": 2, "birim_fiyat": 1248.64, "tur": "satis"}
+CreateTime:1796651065445	9	{"olay_zamani": "2026-12-07T13:44:25.445Z", "siparis_id": "S000000021", "magaza_id": 12, "urun_id": 9, "adet": 1, "birim_fiyat": 2065.52, "tur": "satis"}
+CreateTime:1796651066446	10	{"olay_zamani": "2026-12-07T13:44:26.446Z", "siparis_id": "S000000029", "magaza_id": 17, "urun_id": 10, "adet": 3, "birim_fiyat": 2401.2, "tur": "satis"}
+CreateTime:1796651067446	7	{"olay_zamani": "2026-12-07T13:44:27.446Z", "siparis_id": "S000000032", "magaza_id": 10, "urun_id": 7, "adet": 2, "birim_fiyat": 1604.66, "tur": "satis"}
+CreateTime:1796651068447	9	{"olay_zamani": "2026-12-07T13:44:28.447Z", "siparis_id": "S000000039", "magaza_id": 6, "urun_id": 9, "adet": 3, "birim_fiyat": 2065.52, "tur": "satis"}
+CreateTime:1796651061444	344	{"olay_zamani": "2026-12-07T13:15:59.257Z", "siparis_id": "S000000002", "magaza_id": 5, "urun_id": 344, "adet": 4, "birim_fiyat": 2419.75, "tur": "satis"}
+CreateTime:1796651061444	93	{"olay_zamani": "2026-12-07T13:44:21.444Z", "siparis_id": "S000000003", "magaza_id": 5, "urun_id": 93, "adet": 1, "birim_fiyat": 1548.23, "tur": "iade"}
+CreateTime:1796651061444	68	{"olay_zamani": "2026-12-07T13:44:21.444Z", "siparis_id": "S000000004", "magaza_id": 2, "urun_id": 68, "adet": 3, "birim_fiyat": 1067.12, "tur": "satis"}
+CreateTime:1796651062444	3	{"olay_zamani": "2026-12-07T13:44:22.444Z", "siparis_id": "S000000010", "magaza_id": 9, "urun_id": 3, "adet": 5, "birim_fiyat": 413.89, "tur": "iade"}
+CreateTime:1796651063445	4	{"olay_zamani": "2026-12-07T13:44:23.445Z", "siparis_id": "S000000012", "magaza_id": 14, "urun_id": 4, "adet": 2, "birim_fiyat": 650.15, "tur": "satis"}
+CreateTime:1796651063445	3	{"olay_zamani": "2026-12-07T13:44:23.445Z", "siparis_id": "S000000013", "magaza_id": 12, "urun_id": 3, "adet": 1, "birim_fiyat": 413.89, "tur": "satis"}
+CreateTime:1796651064445	92	{"olay_zamani": "2026-12-07T13:44:24.445Z", "siparis_id": "S000000017", "magaza_id": 12, "urun_id": 92, "adet": 4, "birim_fiyat": 2168.61, "tur": "satis"}
+CreateTime:1796651064445	2	{"olay_zamani": "2026-12-07T13:44:24.445Z", "siparis_id": "S000000020", "magaza_id": 19, "urun_id": 2, "adet": 26, "birim_fiyat": 1687.59, "tur": "stok_girisi"}
+CreateTime:1796651065445	26	{"olay_zamani": "2026-12-07T13:44:25.445Z", "siparis_id": "S000000022", "magaza_id": 8, "urun_id": 26, "adet": 2, "birim_fiyat": 1463.12, "tur": "satis"}
+CreateTime:1796651065445	126	{"olay_zamani": "2026-12-07T13:44:25.445Z", "siparis_id": "S000000023", "magaza_id": 7, "urun_id": 126, "adet": 5, "birim_fiyat": 1587.45, "tur": "satis"}
+CreateTime:1796651065445	35	{"olay_zamani": "2026-12-07T13:44:25.445Z", "siparis_id": "S000000024", "magaza_id": 20, "urun_id": 35, "adet": 183, "birim_fiyat": 1733.82, "tur": "stok_girisi"}
+CreateTime:1796651066446	6	{"olay_zamani": "2026-12-07T13:44:26.446Z", "siparis_id": "S000000026", "magaza_id": 10, "urun_id": 6, "adet": 5, "birim_fiyat": 1773.92, "tur": "satis"}
+Processed a total of 20 messages

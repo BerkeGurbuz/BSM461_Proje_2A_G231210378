@@ -1,0 +1,20 @@
+OLCUM|Z2 ham JSON toplam boyut|462.8|MB|1|14 dosya
+OLCUM|Z2 JSON okuma - sema cikarimi (inferSchema)|4.33|s|1|tum veri sema icin bir kez fazladan okunur
+OLCUM|Z2 JSON okuma - elle sema|1.15|s|1|
+OLCUM|Z2 Parquet snappy boyut|51.2|MB|1|14 dosya; JSON'un %11.1'i; sikistirma orani 9.0x
+OLCUM|Z2 Parquet snappy yazma suresi|10.76|s|1|repartition(tarih)+partitionBy(tarih)
+OLCUM|Z2 Parquet zstd boyut|32.4|MB|1|14 dosya; JSON'un %7.0'i; sikistirma orani 14.3x
+OLCUM|Z2 Parquet zstd yazma suresi|5.06|s|1|repartition(tarih)+partitionBy(tarih)
+OLCUM|Z2 Parquet gzip boyut|37.0|MB|1|14 dosya; JSON'un %8.0'i; sikistirma orani 12.5x
+OLCUM|Z2 Parquet gzip yazma suresi|7.37|s|1|repartition(tarih)+partitionBy(tarih)
+OLCUM|Z2 sorgu suresi JSON (elle sema)|1.96|s|3|tekrarlar: 1.64 / 2.18 / 2.06
+OLCUM|Z2 sorgu suresi Parquet snappy|0.51|s|3|tekrarlar: 0.77 / 0.34 / 0.42
+OLCUM|Z2 tam okuma (tum sutunlar) Parquet snappy|0.43|s|3|tekrarlar: 0.48 / 0.40 / 0.39
+OLCUM|Z2 sorgu suresi Parquet zstd|0.31|s|3|tekrarlar: 0.30 / 0.32 / 0.30
+OLCUM|Z2 tam okuma (tum sutunlar) Parquet zstd|0.40|s|3|tekrarlar: 0.40 / 0.39 / 0.41
+OLCUM|Z2 sorgu suresi Parquet gzip|0.33|s|3|tekrarlar: 0.39 / 0.30 / 0.29
+OLCUM|Z2 tam okuma (tum sutunlar) Parquet gzip|0.37|s|3|tekrarlar: 0.37 / 0.35 / 0.39
+OLCUM|Z4 duz partitionBy(tarih) dosya sayisi|18|dosya|1|ortalama 2.90 MB/dosya; toplam 52.3 MB; yazma 6.8 s
+OLCUM|Z4 repartition(tarih)+partitionBy(tarih) dosya sayisi|14|dosya|1|ortalama 3.66 MB/dosya; toplam 51.2 MB
+OLCUM|Z4 sorgu suresi - duz yazim (cok dosya)|0.47|s|3|tekrarlar: 0.55 / 0.43 / 0.44
+toplam süre: 68 s

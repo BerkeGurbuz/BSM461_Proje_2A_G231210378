@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>BSM461 G231210378 sunum</title>
+<!-- PDF: python rapor/pdf_yap.py rapor/SUNUM.html rapor/BSM461_Proje_2A_G231210378_sunum.pdf -->
+<style>
+  /* Sunum düzeni: başlıklar Cambria, gövde Calibri (Linux'ta aynı ölçülerdeki Caladea / Carlito), kod Anonymous Pro */
+  @font-face { font-family: "RKod"; src: url("font/AnonymousPro-Regular.ttf"); font-weight: 400; }
+  @font-face { font-family: "RKod"; src: url("font/AnonymousPro-Bold.ttf"); font-weight: 700; }
+  @page { size: 338.67mm 190.5mm; margin: 0; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; font-family: Calibri, Carlito, "Segoe UI", Arial, sans-serif; color: #000; }
+  .s { width: 338.67mm; height: 190.5mm; padding: 10mm 16mm 14mm; page-break-after: always; position: relative; overflow: hidden; }
+  .s:last-child { page-break-after: auto; }
+  h1 { font: 700 27pt/1.15 Cambria, Caladea, Georgia, serif; color: #1f3864; margin: 0 0 5mm; padding-bottom: 2.5mm;
+       border-bottom: 1.5pt solid #1f3864; }
+  h1 small { font: italic 400 16pt Cambria, Caladea, Georgia, serif; color: #595959; }
+  h1 code { font-size: .85em; }
+  h2 { font: 700 18pt/1.2 Cambria, Caladea, Georgia, serif; margin: 1mm 0 2mm; color: #2e74b5; }
+  p, li { font-size: 16.5pt; line-height: 1.28; margin: 1.6mm 0; }
+  ul { margin: 1mm 0; padding-left: 8mm; } li { margin: 3.5mm 0; }
+  table { border-collapse: collapse; font-size: 14.5pt; width: 100%; margin: 2mm 0 3mm; }
+  th, td { border: 0.75pt solid #bfbfbf; padding: 1.5mm 2.8mm; text-align: left; vertical-align: top; }
+  th { background: #1f3864; color: #fff; font-weight: 700; }
+  td.iyi { background: #e2efda; } td.kotu { background: #fbe5e5; }
+  .alt { position: absolute; bottom: 5mm; left: 16mm; right: 16mm; font-size: 11pt; color: #7f7f7f;
+         display: flex; justify-content: space-between; border-top: 0.5pt solid #bfbfbf; padding-top: 1.8mm; }
+  .iki { display: flex; gap: 10mm; } .iki > div { flex: 1; }
+  .vurgu { background: #f2f2f2; border-left: 4px solid #1f3864; padding: 2.5mm 4.5mm; font-size: 16.5pt; margin: 3mm 0; }
+  .buyuk { font: 700 40pt/1.1 Cambria, Caladea, Georgia, serif; color: #1f3864; }
+  img { display: block; }
+  code { font-family: "RKod", Consolas, monospace; font-size: .9em; }
+  /* ilk slayt: kapak bilgileri + doldurulmuş omurga şeması (yönerge: ilk slayt omurga şeması) */
+  .kapak1 { padding: 0; }
+  .k-ust { margin: 0 16mm; padding: 8mm 0 3mm; border-bottom: 1.5pt solid #1f3864; }
+  .k-satir { display: flex; justify-content: space-between; align-items: baseline; gap: 8mm; }
+  .k-kurum { font: 700 11.5pt Cambria, Caladea, Georgia, serif; color: #1f3864; letter-spacing: 0.5pt; }
+  .k-tarih { font: italic 12pt Cambria, Caladea, Georgia, serif; color: #595959; }
+  .k-baslik { font: 700 27pt/1.15 Cambria, Caladea, Georgia, serif; color: #1f3864; margin: 2mm 0 1.5mm; }
+  .k-bilgi { font-size: 13pt; color: #262626; }
+  .k-bilgi b { color: #1f3864; }
+  .k-omurga { position: absolute; top: 41mm; bottom: 12.5mm; left: 12mm; right: 12mm; display: flex; align-items: center; justify-content: center; }
+  .k-omurga img { max-width: 100%; max-height: 100%; }
+</style></head><body>
+
+<!-- 1 — kapak + omurga şeması (yönerge: ilk slayt doldurulmuş omurga şeması olmalı; kapak bilgileri üstte) -->
+<div class="s kapak1">
+  <div class="k-ust">
+    <div class="k-satir">
+      <span class="k-kurum">SAKARYA ÜNİVERSİTESİ · BİLGİSAYAR MÜHENDİSLİĞİ BÖLÜMÜ · BSM 461 BÜYÜK VERİYE GİRİŞ</span>
+      <span class="k-tarih">Dönem projesi sunumu · Aralık 2026</span>
+    </div>
+    <div class="k-baslik">Mağaza Zincirinde Gerçek Zamanlı Satış ve Stok Takibi</div>
+    <div class="k-satir k-bilgi">
+      <span><b>Grup G231210378</b> · Şube 2A · Şablon 2 (satış)</span>
+      <span>Berke Gürbüz (G231210390) · Emirhan Çoruh (G231210378) · Tarık Toplu (G231210010)</span>
+    </div>
+  </div>
+  <div class="k-omurga"><img src="sekil/sekil0_omurga.png" alt="Omurga şeması"></div>
+  <div class="alt"><span>Ders sorumlusu: Dr. Öğr. Üyesi Sümeyye Kaynak · Şemadaki daire içi numara = garanti tablosunun satırı (rapor Tablo 3.1)</span><span>1</span></div>
+</div>
+
+<!-- 2 — senaryo ve sorular -->
+<div class="s">
+  <h1>Senaryo kartı ve dört soru <small>mağaza zinciri · satış / iade / stok girişi olayları</small></h1>
+  <div class="iki">
+    <div>
+      <table>
+        <tr><th>Koşul (kart)</th><th>Değer</th></tr>
+        <tr><td>Ortalama / tepe hız</td><td>40 / 80 olay/s</td></tr>
+        <tr><td>Uyarı süresi</td><td>≤ 120 s</td></tr>
+        <tr><td>Geç veri</td><td>%1'i en çok 30 dk geç</td></tr>
+        <tr><td>Kayıp sınırı</td><td>≤ %0,1 sayım dışı</td></tr>
+        <tr><td>Saklama</td><td>365 gün ham veri</td></tr>
+        <tr><td>Servis sorgusu</td><td>p99 ≤ 2000 ms</td></tr>
+      </table>
+    </div>
+    <div>
+      <table>
+        <tr><th>#</th><th>Soru</th></tr>
+        <tr><td>A1 akış</td><td>Hangi ürünün stoğu 20'nin altına düştü? (uyarı)</td></tr>
+        <tr><td>A2 akış</td><td>Son 1 saatte mağaza başına ciro sıralaması</td></tr>
+        <tr><td>T1 toplu</td><td>Ürün / kategori: satış, iade oranı, brüt kâr</td></tr>
+        <tr><td>T2 toplu</td><td>Gün × saat deseni, mağaza başına m² cirosu</td></tr>
+      </table>
+      <p>Veri: 3 M olay / 14 gün (toplu) + Kafka akışı. Kusurlar <b>bizim verimizde</b> ölçüldü:
+        ürün 1 olayların %21'i · %0,20 kirli · %0,20 tekrar · %1 geç (≤ 30 dk).</p>
+    </div>
+  </div>
+  <div class="alt"><span>Kaynak: kanit/senaryo.txt, kanit/veri-profili.txt</span><span>2</span></div>
+</div>
+
+<!-- 3 — karar 1: watermark -->
+<div class="s">
+  <h1>En önemli karar 1 — watermark 30 dk + <code>update</code> kipi</h1>
+  <div class="vurgu">Çelişki: geç olaylar 30 dk'ya kadar geliyor (kayıp ≤ %0,1 için watermark ≈ 30 dk) ama uyarı ≤ 120 s içinde çıkmalı.
+    <code>append</code> kipi sonucu ancak watermark geçince (≥ 30 dk) yazar.</div>
+  <table>
+    <tr><th>Aynı akışta üç varyant (7 dk × 40 olay/s)</th><th>D1 — kart oranı (%0,97 geç)</th><th>D2 — %30 geç</th></tr>
+    <tr><td><b>30 dk watermark + dedup (karar)</b></td><td class="iyi">eksik 0 / 16.765</td><td class="iyi">eksik 0 / 16.760</td></tr>
+    <tr><td>2 dk watermark + dedup</td><td class="kotu">eksik 139 (%0,83 → sınırın 8 katı)</td><td class="kotu">eksik 4.269 (%25,5)</td></tr>
+    <tr><td>30 dk, tekrar ayıklamasız</td><td class="kotu">fazla 37 (+122.607 TL)</td><td class="kotu">fazla 39</td></tr>
+  </table>
+  <p><b>Ödün:</b> kayıptan da uyarı süresinden de değil. A1 uyarı gecikmesi p50 8,3 s · p95 26,5 s (sınır 120 s).
+    Bedeli <b>kesinlik ve bellek</b>: pencere 30 dk boyunca düzeltilir, durum 7 dk'da 3,5 kat büyük (16.865 / 4.791 satır).</p>
+  <div class="alt"><span>Kaynak: kanit/akis-d1*.txt, akis-d2*.txt · Spark'ın numRowsDroppedByWatermark sayacı (139) dışarıdan ölçülenle aynı</span><span>3</span></div>
+</div>
+
+<!-- 4 — karar 2: Delta + tam bir kez -->
+<div class="s">
+  <h1>En önemli karar 2 — Delta Lake ve uçtan uca tam bir kez</h1>
+  <div class="iki">
+    <div>
+      <h2>Ctrl+C deneyi (yazmanın 18. saniyesi)</h2>
+      <table>
+        <tr><th></th><th>Önce</th><th>Sonra</th></tr>
+        <tr><td>Delta</td><td>2.988.043 satır</td><td class="iyi">2.988.043 satır, sürüm değişmedi</td></tr>
+        <tr><td>Çıplak Parquet</td><td>2.988.043 satır</td><td class="kotu">0 dosya, okuma HATA → veri kaybı</td></tr>
+      </table>
+      <p>Aynı gün yanlışlıkla 2 kez yüklendi → ciro 2 katı (200.407 tekrar). <code>RESTORE</code> 4,55 s'de geri aldı.</p>
+    </div>
+    <div>
+      <h2>Akışı Ctrl+C ile durdur, 40 s sonra aynı checkpoint ile başlat</h2>
+      <table>
+        <tr><td>Kafka'daki mesaj</td><td>14.433</td></tr>
+        <tr><td>1. + 2. çalıştırmanın okuduğu</td><td class="iyi">3.686 + 10.747 = 14.433</td></tr>
+        <tr><td>Eksik / fazla olay</td><td class="iyi">0 / 0</td></tr>
+        <tr><td>Stoğu hatalı ürün · çift uyarı</td><td class="iyi">0 · 0</td></tr>
+      </table>
+      <p>= checkpoint (ofset + durum) + <code>MERGE</code> + <code>txnVersion = batchId</code> ile append.</p>
+    </div>
+  </div>
+  <div class="alt"><span>Kaynak: kanit/delta-kesinti.txt, delta-surum.txt, akis-d3-*.txt</span><span>4</span></div>
+</div>
+
+<!-- 5 — toplu hat -->
+<div class="s">
+  <h1>Toplu hat — 3 M olay, 46–53 s, üç ölçülü hızlandırma</h1>
+  <div class="iki">
+    <div>
+      <p>Ham JSON (elle şema) → <b>6.029</b> kirli kayıt karantinaya → <b>5.928</b> tekrar ayıklandı → Delta + zstd, <code>tarih</code> bölümlü → T1 / T2.</p>
+      <p>Tekrarlar ayıklanmasaydı ciro <b>+20,78 M TL</b> (%0,2) şişerdi.</p>
+      <p>Parquet + zstd: JSON'un 1/14,3'ü, sorgu 1,96 s → 0,31 s.</p>
+      <p>Planda (explain): <code>PushedFilters</code>, 4 sütunluk <code>ReadSchema</code>, <code>BroadcastHashJoin</code>, tek <code>Exchange</code>.</p>
+    </div>
+    <div>
+      <table>
+        <tr><th>Karar (ısınma + 3 tekrar)</th><th>Önce</th><th>Sonra</th><th>Kat</th></tr>
+        <tr><td>Sort-merge → broadcast join</td><td>1,09 s</td><td>0,52 s</td><td><b>2,08×</b></td></tr>
+        <tr><td>shuffle bölümü 200 → 8</td><td>0,85 s</td><td>0,51 s</td><td><b>1,67×</b></td></tr>
+        <tr><td>Bölüm budama 14 → 1 gün</td><td>0,52 s</td><td>0,35 s</td><td><b>1,50×</b></td></tr>
+      </table>
+      <p style="font-size:14.5pt">Veri 14 kat azaldı ama süre 1,5 kat: bu boyutta sabit maliyet (Delta günlüğü, iş planlama) baskın.</p>
+    </div>
+  </div>
+  <div class="alt"><span>Kaynak: kanit/toplu-is.txt, performans.txt, explain-1.txt, bicim-olcum.txt, spark-ui-*.png</span><span>5</span></div>
+</div>
+
+<!-- 6 — canlı gösterim -->
+<div class="s" style="padding:8mm 12mm">
+  <h1 style="font-size:24pt;margin-bottom:3mm">Canlı gösterim — Kibana panosu (akış 30 s'de bir yazıyor)</h1>
+  <img src="../kanit/pano-kibana.png" style="max-width:100%;max-height:150mm;margin:0 auto;border:0.75pt solid #bfbfbf">
+  <div class="alt"><span>docker compose exec spark spark-submit is/akis_satis.py --ad ana --es · uretici.py --hiz 40 · http://localhost:5601/app/dashboards#/view/satis-pano</span><span>6</span></div>
+</div>
+
+<!-- 7 — kırılma noktaları -->
+<div class="s">
+  <h1>Bu sistem nerede kırılır? <small>4'ünü gerçekten denedik</small></h1>
+  <table style="font-size:13.5pt">
+    <tr><th>#</th><th>Kırılma noktası</th><th>Belirti — neye bakınca?</th><th>Ne yaparız?</th></tr>
+    <tr><td>K1</td><td><b>Akış tavanı ≈ 600 olay/s</b> (denendi)</td><td>okunan &lt; gelen, Kafka tüketici gecikmesi, uyarı gecikmesi artar</td><td>parti sınırını büyüt, yürütücü ekle, gecikme alarmı</td></tr>
+    <tr><td>K2</td><td><b>Tek Kafka aracısı düşer</b> (denendi)</td><td>üretici günlüğünde FAIL; 98,5 s'lik parti</td><td>3 aracı, RF=3, min.insync=2</td></tr>
+    <tr><td>K3</td><td><b>Elasticsearch düşer</b> (denendi)</td><td>ilk sürümde akış 25 s'de çöktü (URLError), pano dondu</td><td><b>düzeltildi:</b> 180 s yeniden deneme (K3b) · ileride ES'i Delta'dan ayrı iş besler</td></tr>
+    <tr><td>K4</td><td><b>S3 toplu iş yazarken düşer</b> (denendi)</td><td>hata yok, iş süresi 2,5 kat (119,4 s)</td><td>süre alarmı; Delta ile yeniden çalıştırmak güvenli</td></tr>
+    <tr><td>K5</td><td>Üretici kaybeder (uzun kesinti)</td><td>ilk sürümde hiçbir şey; şimdi bekleyen sayacı + "TESLİM EDİLEMEDİ"</td><td><b>düzeltildi:</b> on_delivery sayacı (K2b) · ileride diske tampon</td></tr>
+    <tr><td>K6</td><td>Tek kopya disk ölür</td><td>veri kalıcı gider</td><td>çoğaltma (RF=3, S3 kopya)</td></tr>
+    <tr><td>K7–K9</td><td>sıcak bölüm (%41,5) · durum belleği · yanlış sağlık kontrolü</td><td>bölüm payı · durum satırı · "unhealthy"</td><td>bileşik anahtar · RocksDB · 127.0.0.1</td></tr>
+  </table>
+  <div class="alt"><span>bash is/kirilma_deneyi.sh yuk|kafka|es|s3 · kanit/kirilma-*.txt · rapor §11</span><span>7</span></div>
+</div>
+
+<!-- 8 — yük -->
+<div class="s">
+  <h1>Denenen kırılma 1 — yük</h1>
+  <table>
+    <tr><th>240 s sabit hız</th><th>80 olay/s (kart tepesi)</th><th>400 olay/s (10× ort.)</th><th>1000 olay/s</th></tr>
+    <tr><td>Kafka'ya gelen / akışın okuduğu</td><td class="iyi">19.242 / 19.242</td><td class="iyi">96.201 / 96.201</td><td class="kotu">240.499 / 179.032</td></tr>
+    <tr><td>Parti süresi ortalama</td><td>25,2 s</td><td>23,9 s</td><td>23,9 s</td></tr>
+    <tr><td>Uyarı gecikmesi p95</td><td class="iyi">19,7 s</td><td class="iyi">17,2 s</td><td class="kotu">80,1 s ve artıyor</td></tr>
+    <tr><td>Doğruluk (A1, A2)</td><td class="iyi">eksik 0</td><td class="iyi">eksik 0</td><td class="kotu">61.467 mesaj kuyrukta</td></tr>
+  </table>
+  <p style="font-size:15.5pt">Parti süresi yükle <b>değişmiyor</b> → süreyi sabit iş (Delta MERGE + ES yazımı) belirliyor. Tavanı 20.000 mesaj/parti ÷ 30 s ≈ 667/s sınırı çiziyor; ölçülen 597/s.</p>
+  <p style="font-size:15.5pt">Kayıp yok, <b>gecikme</b> var: mesajlar Kafka'da bekliyor. 10× ölçekte tepe saat (800/s) yetişemez.</p>
+  <div class="vurgu"><b>Çözümü denedik:</b> aynı 1000 olay/s, parti sınırı 100.000 → 240.499 / 240.499 okundu, eksik 0, uyarı p95 <b>14,4 s</b>. Parti süresi yine ≈ 24 s.</div>
+  <div class="alt"><span>Kaynak: kanit/kirilma-yuk-80.txt, -400.txt, -1000.txt</span><span>8</span></div>
+</div>
+
+<!-- 9 — Kafka / ES / S3 -->
+<div class="s">
+  <h1>Denenen kırılma 2 — bir bileşen düşerse</h1>
+  <div class="iki">
+    <div><h2>Kafka 62 s kapalı</h2>
+      <p>Üretici bellekte bekletti → <b>kayıp 0</b> (12.000 → 12.028)</p>
+      <p>Akış durmadı; bir parti 98,5 s, sonra yetişti</p>
+      <p>Uyarı p95 29,7 s · stok hatası 0</p>
+      <p style="font-size:14.5pt;color:#c00000">Ama uygulama hiçbir hata görmedi → uzun kesintide sessiz kayıp (K5)</p>
+      <p style="font-size:14.5pt;color:#38761d"><b>Düzelttik (K2b):</b> teslim sayacı → kesintide bekleyen <b>2.807</b>'ye çıktı, sonra <b>12.028 / 12.028 onay</b>, hata 0</p></div>
+    <div><h2>Elasticsearch 63 s kapalı</h2><p>Akış 25 s sonra <b>çöktü</b> (ES'e yazan foreachBatch → URLError)</p>
+      <p>Aynı checkpoint ile yeniden: 3.166 + 8.862 = 12.028 → <b>tam bir kez</b>; ES = Delta (488/488)</p>
+      <p style="font-size:14.5pt;color:#c00000">Ama akış 3 dk 17 s kapalı → uyarı p95 208 s &gt; 120 s.</p>
+      <p style="font-size:14.5pt;color:#38761d"><b>Düzelttik (K3b):</b> ES'e 180 s yeniden deneme → akış <b>çökmedi</b>, uyarı görünme p95 <b>93,6 s</b> (120 s'yi aşan 0/25), ES = Delta</p></div>
+    <div><h2>S3 toplu iş yazarken kapalı</h2><p>İş <b>çökmedi, bekledi</b> (S3A yeniden denedi), 119,4 s'de bitti (normal 46–53 s)</p>
+      <p>Kesintili sürüm ile normal sürüm: 5 tabloda <b>farklı satır 0</b></p>
+      <p style="font-size:14.5pt;color:#c00000">Belirti sessiz: hata yok, yalnızca süre uzadı → süre alarmı gerekir.</p></div>
+  </div>
+  <div class="alt"><span>Kaynak: kanit/kirilma-kafka.txt, kirilma-kafka-b.txt, kirilma-es.txt, kirilma-es-b.txt, kirilma-s3*.txt</span><span>9</span></div>
+</div>
+
+
+<!-- bulgu -->
+<div class="s">
+  <h1>Analizden bir bulgu — cuma 19:00</h1>
+  <div class="iki">
+    <div style="flex:1.5"><img src="sekil/sekil1_gun_saat_ciro.png" style="width:100%"></div>
+    <div>
+      <p class="buyuk">≈ 8×</p>
+      <p>Cuma 19:00 ortalama <b>120,5 M TL</b>, pazartesi 09:00 <b>14,8 M TL</b>.</p>
+      <p>18:00–21:00 arasındaki üç saat cironun <b>%30,4</b>'ü.</p>
+      <p>→ Personel ve stok yenileme cuma/cumartesi 17:00'den önce.</p>
+      <p style="font-size:13.5pt;color:#595959">Sentetik veri: desen üreticinin kurgusu olabilir.</p>
+    </div>
+  </div>
+  <div class="alt"><span>Kaynak: T2 (is/toplu_is.py), analiz/grafikler.py</span><span>10</span></div>
+</div>
+
+<!-- kapanış -->
+<div class="s">
+  <h1>Özet</h1>
+  <ul>
+    <li>Kafka → Spark akış → Delta + Elasticsearch → Kibana; S3 → Spark toplu → Delta. Her bileşen sürümüyle şemada.</li>
+    <li>Kart koşullarının hepsi ölçüldü: kayıp 0 (sınır %0,1) · uyarı p95 26,5 s (sınır 120 s) · servis p99 ≤ 9,5 ms (sınır 2000 ms).</li>
+    <li>Tam bir kez deneyle gösterildi (Ctrl+C + yeniden başlatma: eksik 0, fazla 0).</li>
+    <li>İlk kırılan: akış tavanı ≈ 600 olay/s (bir ayarla aşıldı); en tehlikelisi: tek kopya ve ES'in bütün akışı durdurması.</li>
+  </ul>
+  <p style="margin-top:12mm" class="buyuk">Sorular?</p>
+  <div class="alt"><span>Depo: github.com/BerkeGurbuz/BSM461_Proje_2A_G231210378 · bütün ölçümler kanit/olcumler.csv</span><span>11</span></div>
+</div>
+
+</body></html>

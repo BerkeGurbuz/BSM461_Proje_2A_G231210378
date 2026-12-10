@@ -1,0 +1,97 @@
+toplam satır: 3,000,000
+OLCUM|Z3 urun_id en buyuk anahtar payi|21.11|%|1|501 farkli anahtar
+OLCUM|Z3 urun_id 8 bolum: en dolu / ortalama|1.98|kat|1|en dolu 741288, en bos 114480, ideal ortalama 375000
+--- urun_id: bölüm başına satır
++-----+------+
+|bolum| count|
++-----+------+
+|    0|741288|
+|    1|297545|
+|    2|416625|
+|    3|477301|
+|    4|114480|
+|    5|468082|
+|    6|273825|
+|    7|210854|
++-----+------+
+
+OLCUM|Z3 magaza_id en buyuk anahtar payi|10.74|%|1|21 farkli anahtar
+OLCUM|Z3 magaza_id 8 bolum: en dolu / ortalama|2.57|kat|1|en dolu 963622, en bos 995, ideal ortalama 375000
+--- magaza_id: bölüm başına satır
++-----+------+
+|bolum| count|
++-----+------+
+|    0|107593|
+|    1|320896|
+|    2|643260|
+|    3|963622|
+|    4|   995|
+|    5|320710|
+|    6|320826|
+|    7|322098|
++-----+------+
+
+OLCUM|Z3 tarih en buyuk anahtar payi|10.37|%|1|14 farkli anahtar
+OLCUM|Z3 tarih 8 bolum: en dolu / ortalama|2.59|kat|1|en dolu 969510, en bos 164634, ideal ortalama 375000
+--- tarih: bölüm başına satır
++-----+------+
+|bolum| count|
++-----+------+
+|    0|969510|
+|    1|493901|
+|    3|384153|
+|    4|182926|
+|    5|182926|
+|    6|164634|
+|    7|621950|
++-----+------+
+
+OLCUM|Z3 siparis_id en buyuk anahtar payi|0.03|%|1|2993067 farkli anahtar
+OLCUM|Z3 siparis_id 8 bolum: en dolu / ortalama|1.00|kat|1|en dolu 376657, en bos 374378, ideal ortalama 375000
+--- siparis_id: bölüm başına satır
++-----+------+
+|bolum| count|
++-----+------+
+|    0|374448|
+|    1|374427|
+|    2|374759|
+|    3|374718|
+|    4|376657|
+|    5|375077|
+|    6|374378|
+|    7|375536|
++-----+------+
+
+OLCUM|Z3 magaza_id+urun_id (bilesik) en buyuk anahtar payi|2.27|%|1|10214 farkli anahtar
+OLCUM|Z3 magaza_id+urun_id (bilesik) 8 bolum: en dolu / ortalama|1.26|kat|1|en dolu 472806, en bos 254320, ideal ortalama 375000
+--- magaza_id+urun_id (bilesik): bölüm başına satır
++-----+------+
+|bolum| count|
++-----+------+
+|    0|472806|
+|    1|354179|
+|    2|452460|
+|    3|468259|
+|    4|305358|
+|    5|254320|
+|    6|430522|
+|    7|262096|
++-----+------+
+
+OLCUM|Z3 tuzlanan sicak urun sayisi|7|urun|1|esik: ortalamanin 10 kati = 60000 olay; urunler [1, 2, 3, 4, 5, 6, 7]
+OLCUM|Z3 urun_id+tuz (tuzlama sonrasi) en buyuk anahtar payi|2.65|%|1|550 farkli anahtar
+OLCUM|Z3 urun_id+tuz (tuzlama sonrasi) 8 bolum: en dolu / ortalama|1.42|kat|1|en dolu 533792, en bos 279913, ideal ortalama 375000
+--- urun_id+tuz (tuzlama sonrasi): bölüm başına satır
++-----+------+
+|bolum| count|
++-----+------+
+|    0|416660|
+|    1|409917|
+|    2|279913|
+|    3|316990|
+|    4|423337|
+|    5|282898|
+|    6|533792|
+|    7|336493|
++-----+------+
+

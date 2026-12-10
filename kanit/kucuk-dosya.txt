@@ -1,0 +1,9 @@
+OLCUM|Z4 akis_ana_stok once: gecerli dosya / ort. boyut / diskteki parquet / surum|8 / 3.3 KB / 220 / 28|-|1|tam okuma 0.28 s (isinma + 3 tekrar: 0.31 / 0.28 / 0.27)
+OLCUM|Z4 akis_ana_stok OPTIMIZE suresi|1.4|s|1|
+OLCUM|Z4 akis_ana_stok sonra: gecerli dosya / ort. boyut / diskteki parquet / surum|1 / 11.9 KB / 221 / 29|-|1|tam okuma 0.22 s (isinma + 3 tekrar: 0.23 / 0.22 / 0.20)
+OLCUM|Z4 akis_ana_uyari once: gecerli dosya / ort. boyut / diskteki parquet / surum|53 / 2.1 KB / 75 / 29|-|1|tam okuma 0.26 s (isinma + 3 tekrar: 0.27 / 0.23 / 0.26)
+OLCUM|Z4 akis_ana_uyari OPTIMIZE suresi|1.1|s|1|
+OLCUM|Z4 akis_ana_uyari sonra: gecerli dosya / ort. boyut / diskteki parquet / surum|1 / 3.7 KB / 76 / 30|-|1|tam okuma 0.18 s (isinma + 3 tekrar: 0.16 / 0.19 / 0.19)
+OLCUM|Z4 akis_ana_ciro_w30 once: gecerli dosya / ort. boyut / diskteki parquet / surum|8 / 2.0 KB / 218 / 28|-|1|tam okuma 0.19 s (isinma + 3 tekrar: 0.18 / 0.19 / 0.20)
+OLCUM|Z4 akis_ana_ciro_w30 OPTIMIZE suresi|0.6|s|1|
+OLCUM|Z4 akis_ana_ciro_w30 sonra: gecerli dosya / ort. boyut / diskteki parquet / surum|1 / 4.3 KB / 219 / 29|-|1|tam okuma 0.17 s (isinma + 3 tekrar: 0.18 / 0.17 / 0.17)

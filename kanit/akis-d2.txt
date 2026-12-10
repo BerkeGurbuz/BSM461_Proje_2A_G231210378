@@ -1,0 +1,7 @@
+15:48:57 WARN Utils: Service 'SparkUI' could not bind on port 4040. Attempting port 4041.
+AKIS BASLADI 15:49:07 ad=d2 sorgular=['a1_stok', 'a2_w30', 'a2_w2', 'a2_w30_dedupsuz'] watermark=30 minutes tetik=30 seconds
+OLCUM|Z8 d2 a1_stok parti / girdi satiri / watermark ile dusen|18 / 16839 / 0|-|1|parti suresi ort 20.93 s, en cok 27.87 s; son durum satiri 16658
+OLCUM|Z8 d2 a2_w30 parti / girdi satiri / watermark ile dusen|18 / 16839 / 0|-|1|parti suresi ort 16.98 s, en cok 24.92 s; son durum satiri 16298
+OLCUM|Z8 d2 a2_w2 parti / girdi satiri / watermark ile dusen|19 / 16839 / 4284|-|1|parti suresi ort 15.82 s, en cok 27.89 s; son durum satiri 3421
+OLCUM|Z8 d2 a2_w30_dedupsuz parti / girdi satiri / watermark ile dusen|18 / 16839 / 0|-|1|parti suresi ort 13.32 s, en cok 20.93 s; son durum satiri 140
+AKIS DURDU 15:58:28

@@ -1,0 +1,56 @@
+OLCUM|Z7 kesinti oncesi delta satir|2988043|satir|1|dosyalar (veri, MB, _temporary, delta_log): (14, 38.8, 0, 1)
+OLCUM|Z7 kesinti oncesi parquet satir|2988043|satir|1|dosyalar (veri, MB, _temporary, delta_log): (14, 38.8, 0, 0)
+=== delta ===
+Ctrl+C (SIGINT, surec grubu) 18:20:18
+sh: 1: kill: Illegal number: -
+cikis kodu: 0
+YAZMA BASLADI 15:20:34 bicim=delta hedef=s3a://tablolar/z7_kesinti_delta satir~10x
+YAZMA BITTI 29.7 s (kesilmedi)
+=== parquet ===
+Ctrl+C (SIGINT, surec grubu) 18:21:04
+sh: 1: kill: Illegal number: -
+cikis kodu: 0
+YAZMA BASLADI 15:21:20 bicim=parquet hedef=s3a://islenmis/z7_kesinti_parquet satir~10x
+YAZMA BITTI 29.1 s (kesilmedi)
+# kalibrasyon (kesilmeden tamamlanan 10x yazma): delta 29.7 s, parquet 29.1 s
+OLCUM|Z7 kesinti oncesi delta satir|2988043|satir|1|dosyalar (veri, MB, _temporary, delta_log): (14, 38.8, 0, 1)
+OLCUM|Z7 kesinti oncesi parquet satir|2988043|satir|1|dosyalar (veri, MB, _temporary, delta_log): (14, 38.8, 0, 0)
+=== delta ===
+Ctrl+C (SIGINT -> surec grubu 12173) 15:22:53
+cikis kodu: 1
+YAZMA BASLADI 15:22:44 bicim=delta hedef=s3a://tablolar/z7_kesinti_delta satir~10x
+=== parquet ===
+Ctrl+C (SIGINT -> surec grubu 12778) 15:23:17
+cikis kodu: 1
+YAZMA BASLADI 15:23:09 bicim=parquet hedef=s3a://islenmis/z7_kesinti_parquet satir~10x
+org.apache.spark.SparkException: Block broadcast_25 does not exist
+=== kontrol ===
+── delta: s3a://tablolar/z7_kesinti_delta
+   dosyalar (veri, MB, _temporary, delta_log): (14, 38.8, 0, 1)
+OLCUM|Z7 kesinti sonrasi delta satir|2988043|satir|1|dosyalar (14, 38.8, 0, 1)
+|version|timestamp          |operation|mode     |yazilan_satir|dosya|
+|0      |2026-12-07 15:22:23|WRITE    |Overwrite|2988043      |14   |
+── parquet: s3a://islenmis/z7_kesinti_parquet
+   dosyalar (veri, MB, _temporary, delta_log): (14, 38.8, 0, 0)
+OLCUM|Z7 kesinti sonrasi parquet satir|2988043|satir|1|dosyalar (14, 38.8, 0, 0)
+# 1. deneme (8. saniyede kesme): ikisi de saglam — yazma henuz shuffle/planlama asamasindaydi, hedefe dokunulmamisti
+=== 2. deneme: 18. saniyede kesme ===
+OLCUM|Z7 kesinti oncesi delta satir|2988043|satir|1|dosyalar (veri, MB, _temporary, delta_log): (14, 38.8, 0, 1)
+OLCUM|Z7 kesinti oncesi parquet satir|2988043|satir|1|dosyalar (veri, MB, _temporary, delta_log): (14, 38.8, 0, 0)
+=== delta ===
+Ctrl+C (SIGINT -> surec grubu 14457) 15:25:05
+cikis kodu: 1
+YAZMA BASLADI 15:24:46 bicim=delta hedef=s3a://tablolar/z7_kesinti_delta satir~10x
+=== parquet ===
+Ctrl+C (SIGINT -> surec grubu 15152) 15:25:41
+cikis kodu: 1
+YAZMA BASLADI 15:25:22 bicim=parquet hedef=s3a://islenmis/z7_kesinti_parquet satir~10x
+=== kontrol ===
+── delta: s3a://tablolar/z7_kesinti_delta
+   dosyalar (veri, MB, _temporary, delta_log): (14, 38.8, 0, 1)
+OLCUM|Z7 kesinti sonrasi delta satir|2988043|satir|1|dosyalar (14, 38.8, 0, 1)
+|version|timestamp          |operation|mode     |yazilan_satir|dosya|
+|0      |2026-12-07 15:24:24|WRITE    |Overwrite|2988043      |14   |
+── parquet: s3a://islenmis/z7_kesinti_parquet
+   dosyalar (veri, MB, _temporary, delta_log): (0, 0.0, 0, 0)
+OLCUM|Z7 kesinti sonrasi parquet okuma|HATA|-|1|[UNABLE_TO_INFER_SCHEMA] Unable to infer schema for Parquet. It must be specified manually.

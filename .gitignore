@@ -1,0 +1,18 @@
+__pycache__/
+*.pyc
+.DS_Store
+spark-warehouse/
+
+# --- Proje eklemeleri ---
+# Hocanın yönerge PDF'i depoya konmaz
+OdevDosyasi-*.pdf
+# Büyük veri dosyaları depoya konmaz (üretici --grup G231210378 ile yeniden üretir)
+veri/
+*.parquet
+*.jsonl
+# Python sanal ortamı / defter önbelleği
+.venv/
+.ipynb_checkpoints/
+# Rapor ara çıktıları (pdf_yap.py üretir; kaynak RAPOR.md / SUNUM.html)
+rapor/_onizleme/
+rapor/RAPOR.html

@@ -1,0 +1,6 @@
+AKIS BASLADI 15:49:09 ad=d1 sorgular=['a1_stok', 'a2_w30', 'a2_w2', 'a2_w30_dedupsuz'] watermark=30 minutes tetik=30 seconds
+OLCUM|Z8 d1 a1_stok parti / girdi satiri / watermark ile dusen|18 / 16837 / 0|-|1|parti suresi ort 19.10 s, en cok 26.51 s; son durum satiri 17244
+OLCUM|Z8 d1 a2_w30 parti / girdi satiri / watermark ile dusen|18 / 16837 / 0|-|1|parti suresi ort 17.02 s, en cok 26.10 s; son durum satiri 16865
+OLCUM|Z8 d1 a2_w2 parti / girdi satiri / watermark ile dusen|18 / 16837 / 139|-|1|parti suresi ort 18.01 s, en cok 25.73 s; son durum satiri 4791
+OLCUM|Z8 d1 a2_w30_dedupsuz parti / girdi satiri / watermark ile dusen|18 / 16837 / 0|-|1|parti suresi ort 12.57 s, en cok 21.63 s; son durum satiri 119
+AKIS DURDU 15:58:29

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<!-- Omurga şeması (rapor §3, sunum slayt 1). PNG: chrome --headless --screenshot=sekil0_omurga.png --window-size=1800,860 omurga.html -->
+<style>
+  body { margin: 0; background: #fff; font-family: "Segoe UI", Calibri, Arial, sans-serif; }
+  svg text { font-family: "Segoe UI", Calibri, Arial, sans-serif; }
+  .bas { font-size: 15px; font-weight: 700; fill: #555; letter-spacing: .5px; }
+  .urun { font-size: 21px; font-weight: 700; fill: #111; }
+  .ayr { font-size: 16.5px; fill: #333; }
+  .no { font-size: 17px; font-weight: 700; fill: #fff; }
+</style></head><body>
+<svg width="1800" height="860" viewBox="0 0 1800 860" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="om" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#257de0"/></marker>
+    <marker id="ot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker>
+    <marker id="og" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2a9d5b"/></marker>
+  </defs>
+  <text x="30" y="44" style="font-size:28px;font-weight:700;fill:#111">Omurga şeması — G231210378 · Şablon 2 satış ve stok takibi</text>
+  <text x="30" y="74" style="font-size:17px;fill:#555">Mavi: akış yolu (saniyeler, uyarı ≤ 120 s) · Turuncu: toplu yol (günde 1) · Daire içindeki numara = garanti tablosundaki satır (Tablo 3.1)</text>
+
+  <g>
+    <rect x="30" y="330" width="230" height="190" rx="10" fill="#f5f5f5" stroke="#888" stroke-width="2"/>
+    <text x="45" y="358" class="bas">OLAY KAYNAĞI</text>
+    <text x="45" y="388" class="urun">uretici.py</text>
+    <text x="45" y="414" class="ayr">Python 3.12</text>
+    <text x="45" y="437" class="ayr">confluent-kafka 2.6.1</text>
+    <text x="45" y="460" class="ayr">mağaza POS benzetimi</text>
+    <text x="45" y="483" class="ayr">acks=all · idempotent</text>
+    <text x="45" y="506" class="ayr">40 olay/s (tepe 80)</text>
+  </g>
+  <g>
+    <rect x="340" y="130" width="280" height="190" rx="10" fill="#eef4fc" stroke="#257de0" stroke-width="2.5"/>
+    <text x="355" y="158" class="bas">KUYRUK</text>
+    <text x="355" y="188" class="urun">Apache Kafka 4.0.0</text>
+    <text x="355" y="214" class="ayr">KRaft, tek düğüm, RF=1</text>
+    <text x="355" y="237" class="ayr">konu satislar · 3 bölüm</text>
+    <text x="355" y="260" class="ayr">anahtar urun_id</text>
+    <text x="355" y="283" class="ayr">saklama 7 gün</text>
+  </g>
+  <g>
+    <rect x="700" y="130" width="340" height="190" rx="10" fill="#eef4fc" stroke="#257de0" stroke-width="2.5"/>
+    <text x="715" y="158" class="bas">AKIŞ İŞLEME</text>
+    <text x="715" y="188" class="urun" style="font-size:19.5px">Spark 3.5.3 Structured Streaming</text>
+    <text x="715" y="214" class="ayr">A1 stok + uyarı (eşik 20 adet)</text>
+    <text x="715" y="237" class="ayr">A2 5 dk pencere, mağaza cirosu</text>
+    <text x="715" y="260" class="ayr">watermark 30 dk · tetik 30 s · update</text>
+    <text x="715" y="283" class="ayr">dedup siparis_id · checkpoint S3</text>
+    <text x="715" y="306" class="ayr">çıktı: MERGE + txnVersion → tam bir kez</text>
+  </g>
+  <g>
+    <rect x="340" y="560" width="280" height="190" rx="10" fill="#fff4ec" stroke="#f47230" stroke-width="2.5"/>
+    <text x="355" y="588" class="bas">HAM DEPOLAMA</text>
+    <text x="355" y="618" class="urun">SeaweedFS 4.48 (S3)</text>
+    <text x="355" y="644" class="ayr">s3://ham/satis/</text>
+    <text x="355" y="667" class="ayr">  tarih=YYYY-MM-DD/*.jsonl</text>
+    <text x="355" y="690" class="ayr">365 gün saklama</text>
+    <text x="355" y="713" class="ayr">tek düğüm, kopya yok</text>
+  </g>
+  <g>
+    <rect x="700" y="560" width="340" height="190" rx="10" fill="#fff4ec" stroke="#f47230" stroke-width="2.5"/>
+    <text x="715" y="588" class="bas">TOPLU İŞLEME</text>
+    <text x="715" y="618" class="urun">Spark 3.5.3 (local[16])</text>
+    <text x="715" y="644" class="ayr">elle şema · karantina · dedup</text>
+    <text x="715" y="667" class="ayr">broadcast join (ürün, mağaza)</text>
+    <text x="715" y="690" class="ayr">T1 ürün/kategori · T2 gün×saat, m²</text>
+    <text x="715" y="713" class="ayr">3 M olay: 46–53 s (3 çalıştırma)</text>
+  </g>
+  <g>
+    <rect x="1110" y="345" width="290" height="190" rx="10" fill="#f3f0fa" stroke="#6b4fbb" stroke-width="2.5"/>
+    <text x="1125" y="373" class="bas">TABLO · DOĞRULUK KAYNAĞI</text>
+    <text x="1125" y="403" class="urun">Delta Lake 3.2.1 (S3)</text>
+    <text x="1125" y="429" class="ayr">s3a://tablolar/ · Parquet+zstd</text>
+    <text x="1125" y="452" class="ayr">satis_olaylar (tarih bölümlü)</text>
+    <text x="1125" y="475" class="ayr">satis_karantina · t1_* · t2_*</text>
+    <text x="1125" y="498" class="ayr">akis_* (stok, uyarı, ciro)</text>
+    <text x="1125" y="521" class="ayr">sürüm · RESTORE · atomik yazma</text>
+  </g>
+  <g>
+    <rect x="1470" y="130" width="300" height="190" rx="10" fill="#eefaf3" stroke="#2a9d5b" stroke-width="2.5"/>
+    <text x="1485" y="158" class="bas">SERVİS DEPOSU</text>
+    <text x="1485" y="188" class="urun">Elasticsearch 8.15.3</text>
+    <text x="1485" y="214" class="ayr">satis-stok · -uyari · -ciro</text>
+    <text x="1485" y="237" class="ayr">satis-t1-urun · -t2-*</text>
+    <text x="1485" y="260" class="ayr">gömülü model, _id = iş anahtarı</text>
+    <text x="1485" y="283" class="ayr">1 parça, 0 kopya</text>
+    <text x="1485" y="306" class="ayr">sorgu p99 ≤ 9,5 ms</text>
+  </g>
+  <g>
+    <rect x="1470" y="560" width="300" height="190" rx="10" fill="#eefaf3" stroke="#2a9d5b" stroke-width="2.5"/>
+    <text x="1485" y="588" class="bas">SUNUM</text>
+    <text x="1485" y="618" class="urun">Kibana 8.15.3</text>
+    <text x="1485" y="644" class="ayr">pano satis-pano, 6 panel</text>
+    <text x="1485" y="667" class="ayr">A1 kritik stok, uyarılar</text>
+    <text x="1485" y="690" class="ayr">A2 son 1 saat sıralama</text>
+    <text x="1485" y="713" class="ayr">T1, T2 · 30 s yenileme</text>
+  </g>
+
+  <path d="M260,380 C300,380 300,240 338,240" fill="none" stroke="#257de0" stroke-width="3.5" marker-end="url(#om)"/>
+  <path d="M620,225 L698,225" fill="none" stroke="#257de0" stroke-width="3.5" marker-end="url(#om)"/>
+  <path d="M1040,290 C1080,290 1090,400 1108,400" fill="none" stroke="#257de0" stroke-width="3.5" marker-end="url(#om)"/>
+  <path d="M1040,170 L1468,170" fill="none" stroke="#257de0" stroke-width="3.5" marker-end="url(#om)"/>
+  <path d="M260,470 C300,470 300,650 338,650" fill="none" stroke="#f47230" stroke-width="3.5" marker-end="url(#ot)"/>
+  <path d="M620,655 L698,655" fill="none" stroke="#f47230" stroke-width="3.5" marker-end="url(#ot)"/>
+  <path d="M1040,640 C1080,640 1090,490 1108,490" fill="none" stroke="#f47230" stroke-width="3.5" marker-end="url(#ot)"/>
+  <path d="M1400,400 C1440,400 1430,290 1468,290" fill="none" stroke="#f47230" stroke-width="3.5" marker-end="url(#ot)"/>
+  <path d="M1620,320 L1620,558" fill="none" stroke="#2a9d5b" stroke-width="3.5" marker-end="url(#og)"/>
+
+  <g><circle cx="290" cy="300" r="15" fill="#257de0"/><text x="290" y="306" text-anchor="middle" class="no">1</text></g>
+  <g><circle cx="659" cy="200" r="15" fill="#257de0"/><text x="659" y="206" text-anchor="middle" class="no">2</text></g>
+  <g><circle cx="1086" cy="345" r="15" fill="#257de0"/><text x="1086" y="351" text-anchor="middle" class="no">3</text></g>
+  <g><circle cx="1260" cy="170" r="15" fill="#257de0"/><text x="1260" y="176" text-anchor="middle" class="no">4</text></g>
+  <g><circle cx="290" cy="565" r="15" fill="#f47230"/><text x="290" y="571" text-anchor="middle" class="no">5</text></g>
+  <g><circle cx="659" cy="630" r="15" fill="#f47230"/><text x="659" y="636" text-anchor="middle" class="no">6</text></g>
+  <g><circle cx="1086" cy="565" r="15" fill="#f47230"/><text x="1086" y="571" text-anchor="middle" class="no">6</text></g>
+  <g><circle cx="1437" cy="345" r="15" fill="#f47230"/><text x="1437" y="351" text-anchor="middle" class="no">7</text></g>
+  <g><circle cx="1645" cy="440" r="15" fill="#2a9d5b"/><text x="1645" y="446" text-anchor="middle" class="no">8</text></g>
+
+  <text x="30" y="800" style="font-size:16.5px;fill:#555">Kitin tek bilgisayar sadeleştirmeleri: her bileşen tek düğüm ve tek kopya, güvenlik kapalı. Toplu veri üreticiden doğrudan S3'e yazılıyor</text>
+  <text x="30" y="824" style="font-size:16.5px;fill:#555">(üretimde 5 numaralı ok = Kafka → S3 arşiv bağlayıcısı). Üretim karşılıkları: rapor §3, Tablo 3.2.</text>
+</svg>
+</body></html>
