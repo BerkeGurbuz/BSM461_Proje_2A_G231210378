@@ -1,0 +1,23 @@
+Created topic satislar_k_y80.
+14:46:16 uretici --hiz 80 --sure 240
+✓ toplam 19.200 olay
+14:50:17 uretici bitti
+OLCUM|Z8 y80 a1_stok parti / girdi satiri / watermark ile dusen|11 / 19242 / 0|-|1|parti suresi ort 25.16 s, en cok 30.20 s; son durum satiri 19644
+OLCUM|Z8 y80 a2_w30 parti / girdi satiri / watermark ile dusen|10 / 19242 / 0|-|1|parti suresi ort 26.63 s, en cok 30.95 s; son durum satiri 19399
+OLCUM|Z8 y80 kafka mesaj|19242|mesaj|1|
+OLCUM|Z8 y80 kirli mesaj|41|mesaj|1|%0.21
+OLCUM|Z8 y80 tekrar mesaj (siparis_id+olay_zamani)|42|mesaj|1|%0.22
+OLCUM|Z8 y80 tekil gecerli olay|19159|olay|1|
+OLCUM|Z8 y80 gec olay (gecikme > 10 s)|189|olay|1|%0.99; > 2 dk: 177; > 30 dk: 0; en gec 30.0 dk
+── Kafka bölüm dağılımı (anahtar = urun_id) ──
+   bölüm 0: 4367 mesaj (%22.7)
+   bölüm 1: 7987 mesaj (%41.5)
+   bölüm 2: 6888 mesaj (%35.8)
+OLCUM|Z8 y80 en dolu bolum / ortalama|1.25|kat|1|3 bolum
+OLCUM|Z8 y80 A2 w30 sayilan olay|19159|olay|1|beklenen 19159 (tekil); eksik 0 (%0.000); fazla 0; ciro 67212816.00
+OLCUM|Z8 y80 A2 w30 hatali pencere x magaza|0|satir|1|toplam 127 satir
+OLCUM|Z8 y80 A1 stogu hatali urun|0|urun|1|500 urun; tabloda 20'nin altinda 19 urun
+OLCUM|Z8 y80 A1 dedup olmasaydi toplam stok sapmasi|230|adet|1|tum urunlerde |dogru - tekrarli| toplami
+OLCUM|Z8 y80 A1 uyari sayisi|37|uyari|1|35 farkli urun
+OLCUM|Z8 y80 A1 uyari gecikmesi p50 / p95 / max|6.8 / 19.7 / 30.0|s|1|uyari_zamani - urunun partideki son olayinin Kafka'ya ulasmasi; kart siniri 120 s
+14:51:41 bitti

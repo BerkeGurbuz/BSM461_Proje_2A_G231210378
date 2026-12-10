@@ -1,0 +1,14 @@
+K1 önce plan: ['SortMergeJoin'] PartitionFilters=['', '']
+OLCUM|Z5 K1 T1 sort-merge join (broadcast kapali)|1.09|s|3|tekrarlar: 1.28 / 1.03 / 0.95
+K1 sonra plan: ['BroadcastHashJoin'] PartitionFilters=['', '']
+OLCUM|Z5 K1 T1 broadcast hash join|0.52|s|3|tekrarlar: 0.50 / 0.55 / 0.51
+OLCUM|Z5 K1 hizlanma (SMJ / broadcast)|2.08|kat|1|
+OLCUM|Z5 K2 T1 shuffle.partitions=200 (AQE kapali)|0.85|s|3|tekrarlar: 0.88 / 0.84 / 0.84
+OLCUM|Z5 K2 T1 shuffle.partitions=8 (AQE kapali)|0.51|s|3|tekrarlar: 0.51 / 0.52 / 0.51
+OLCUM|Z5 K2 hizlanma (200 / 8 bolum)|1.67|kat|1|16 cekirdek local[*]
+K3 plan: ['BroadcastHashJoin'] PartitionFilters=['isnotnull(tarih#55), (tarih#55 = 2026-12-06)', '']
+OLCUM|Z5 K3 okunan veri dosyasi - tum tablo|14|dosya|1|
+OLCUM|Z5 K3 okunan veri dosyasi - tarih filtresi|1|dosya|1|Delta bolum budama
+OLCUM|Z5 K3 T1 tum tablo (14 gun)|0.52|s|3|tekrarlar: 0.55 / 0.52 / 0.50
+OLCUM|Z5 K3 T1 tarih filtresi (1 gun, bolum budama)|0.35|s|3|tarih = 2026-12-06; tekrarlar: 0.34 / 0.34 / 0.36
+OLCUM|Z5 K3 hizlanma (14 gun / 1 gun)|1.50|kat|1|

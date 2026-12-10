@@ -1,0 +1,23 @@
+Created topic satislar_k_y1000m100k.
+15:29:10 uretici --hiz 1000 --sure 240
+✓ toplam 240.000 olay
+15:33:13 uretici bitti
+OLCUM|Z8 y1000m100k a1_stok parti / girdi satiri / watermark ile dusen|11 / 240499 / 0|-|1|parti suresi ort 23.73 s, en cok 32.02 s; son durum satiri 239887
+OLCUM|Z8 y1000m100k a2_w30 parti / girdi satiri / watermark ile dusen|10 / 240499 / 0|-|1|parti suresi ort 27.27 s, en cok 31.71 s; son durum satiri 239667
+OLCUM|Z8 y1000m100k kafka mesaj|240499|mesaj|1|
+OLCUM|Z8 y1000m100k kirli mesaj|470|mesaj|1|%0.20
+OLCUM|Z8 y1000m100k tekrar mesaj (siparis_id+olay_zamani)|499|mesaj|1|%0.21
+OLCUM|Z8 y1000m100k tekil gecerli olay|239530|olay|1|
+OLCUM|Z8 y1000m100k gec olay (gecikme > 10 s)|2442|olay|1|%1.02; > 2 dk: 2318; > 30 dk: 0; en gec 30.0 dk
+── Kafka bölüm dağılımı (anahtar = urun_id) ──
+   bölüm 0: 55433 mesaj (%23.0)
+   bölüm 1: 100102 mesaj (%41.6)
+   bölüm 2: 84964 mesaj (%35.3)
+OLCUM|Z8 y1000m100k en dolu bolum / ortalama|1.25|kat|1|3 bolum
+OLCUM|Z8 y1000m100k A2 w30 sayilan olay|239530|olay|1|beklenen 239530 (tekil); eksik 0 (%0.000); fazla 0; ciro 833610804.19
+OLCUM|Z8 y1000m100k A2 w30 hatali pencere x magaza|0|satir|1|toplam 148 satir
+OLCUM|Z8 y1000m100k A1 stogu hatali urun|0|urun|1|500 urun; tabloda 20'nin altinda 19 urun
+OLCUM|Z8 y1000m100k A1 dedup olmasaydi toplam stok sapmasi|3791|adet|1|tum urunlerde |dogru - tekrarli| toplami
+OLCUM|Z8 y1000m100k A1 uyari sayisi|100|uyari|1|89 farkli urun
+OLCUM|Z8 y1000m100k A1 uyari gecikmesi p50 / p95 / max|2.9 / 14.4 / 21.3|s|1|uyari_zamani - urunun partideki son olayinin Kafka'ya ulasmasi; kart siniri 120 s
+15:34:35 bitti

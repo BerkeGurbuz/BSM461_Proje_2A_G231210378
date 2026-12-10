@@ -1,0 +1,4 @@
+AKIS BASLADI 11:58:11 ad=y1000 sorgular=['a1_stok', 'a2_w30'] watermark=30 minutes tetik=30 seconds
+OLCUM|Z8 y1000 a1_stok parti / girdi satiri / watermark ile dusen|11 / 179032 / 0|-|1|parti suresi ort 23.92 s, en cok 31.59 s; son durum satiri 178722
+OLCUM|Z8 y1000 a2_w30 parti / girdi satiri / watermark ile dusen|10 / 179028 / 0|-|1|parti suresi ort 26.03 s, en cok 29.59 s; son durum satiri 178498
+AKIS DURDU 12:03:41

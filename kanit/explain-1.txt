@@ -1,0 +1,84 @@
+# T1 kategori sorgusu — explain(mode='formatted') · is/toplu_is.py
+
+== Physical Plan ==
+AdaptiveSparkPlan (13)
++- Project (12)
+   +- HashAggregate (11)
+      +- Exchange (10)
+         +- HashAggregate (9)
+            +- Project (8)
+               +- BroadcastHashJoin Inner BuildRight (7)
+                  :- Project (3)
+                  :  +- Filter (2)
+                  :     +- Scan parquet  (1)
+                  +- BroadcastExchange (6)
+                     +- Filter (5)
+                        +- Scan csv  (4)
+
+
+(1) Scan parquet 
+Output [5]: [urun_id#3221, adet#3222, birim_fiyat#3223, tur#3224, tarih#3225]
+Batched: true
+Location: PreparedDeltaFileIndex [s3a://tablolar/satis_olaylar]
+PushedFilters: [In(tur, [iade,satis]), IsNotNull(urun_id)]
+ReadSchema: struct<urun_id:int,adet:int,birim_fiyat:double,tur:string>
+
+(2) Filter
+Input [5]: [urun_id#3221, adet#3222, birim_fiyat#3223, tur#3224, tarih#3225]
+Condition : (tur#3224 IN (satis,iade) AND isnotnull(urun_id#3221))
+
+(3) Project
+Output [4]: [urun_id#3221, adet#3222, birim_fiyat#3223, tur#3224]
+Input [5]: [urun_id#3221, adet#3222, birim_fiyat#3223, tur#3224, tarih#3225]
+
+(4) Scan csv 
+Output [3]: [urun_id#4252, kategori#4253, birim_maliyet#4255]
+Batched: false
+Location: InMemoryFileIndex [s3a://ham/boyut/satis/urunler.csv]
+PushedFilters: [IsNotNull(urun_id)]
+ReadSchema: struct<urun_id:int,kategori:string,birim_maliyet:double>
+
+(5) Filter
+Input [3]: [urun_id#4252, kategori#4253, birim_maliyet#4255]
+Condition : isnotnull(urun_id#4252)
+
+(6) BroadcastExchange
+Input [3]: [urun_id#4252, kategori#4253, birim_maliyet#4255]
+Arguments: HashedRelationBroadcastMode(List(cast(input[0, int, false] as bigint)),false), [plan_id=965]
+
+(7) BroadcastHashJoin
+Left keys [1]: [urun_id#3221]
+Right keys [1]: [urun_id#4252]
+Join type: Inner
+Join condition: None
+
+(8) Project
+Output [5]: [adet#3222, birim_fiyat#3223, tur#3224, kategori#4253, birim_maliyet#4255]
+Input [7]: [urun_id#3221, adet#3222, birim_fiyat#3223, tur#3224, urun_id#4252, kategori#4253, birim_maliyet#4255]
+
+(9) HashAggregate
+Input [5]: [adet#3222, birim_fiyat#3223, tur#3224, kategori#4253, birim_maliyet#4255]
+Keys [1]: [kategori#4253]
+Functions [4]: [partial_sum(CASE WHEN (tur#3224 = satis) THEN adet#3222 ELSE 0 END), partial_sum(CASE WHEN (tur#3224 = iade) THEN adet#3222 ELSE 0 END), partial_sum((cast((CASE WHEN (tur#3224 = satis) THEN 1 ELSE -1 END * adet#3222) as double) * birim_fiyat#3223)), partial_sum((cast((CASE WHEN (tur#3224 = satis) THEN 1 ELSE -1 END * adet#3222) as double) * (birim_fiyat#3223 - birim_maliyet#4255)))]
+Aggregate Attributes [4]: [sum#4450L, sum#4451L, sum#4452, sum#4453]
+Results [5]: [kategori#4253, sum#4454L, sum#4455L, sum#4456, sum#4457]
+
+(10) Exchange
+Input [5]: [kategori#4253, sum#4454L, sum#4455L, sum#4456, sum#4457]
+Arguments: hashpartitioning(kategori#4253, 8), ENSURE_REQUIREMENTS, [plan_id=970]
+
+(11) HashAggregate
+Input [5]: [kategori#4253, sum#4454L, sum#4455L, sum#4456, sum#4457]
+Keys [1]: [kategori#4253]
+Functions [4]: [sum(CASE WHEN (tur#3224 = satis) THEN adet#3222 ELSE 0 END), sum(CASE WHEN (tur#3224 = iade) THEN adet#3222 ELSE 0 END), sum((cast((CASE WHEN (tur#3224 = satis) THEN 1 ELSE -1 END * adet#3222) as double) * birim_fiyat#3223)), sum((cast((CASE WHEN (tur#3224 = satis) THEN 1 ELSE -1 END * adet#3222) as double) * (birim_fiyat#3223 - birim_maliyet#4255)))]
+Aggregate Attributes [4]: [sum(CASE WHEN (tur#3224 = satis) THEN adet#3222 ELSE 0 END)#4353L, sum(CASE WHEN (tur#3224 = iade) THEN adet#3222 ELSE 0 END)#4355L, sum((cast((CASE WHEN (tur#3224 = satis) THEN 1 ELSE -1 END * adet#3222) as double) * birim_fiyat#3223))#4357, sum((cast((CASE WHEN (tur#3224 = satis) THEN 1 ELSE -1 END * adet#3222) as double) * (birim_fiyat#3223 - birim_maliyet#4255)))#4359]
+Results [5]: [kategori#4253, sum(CASE WHEN (tur#3224 = satis) THEN adet#3222 ELSE 0 END)#4353L AS satis_adet#4354L, sum(CASE WHEN (tur#3224 = iade) THEN adet#3222 ELSE 0 END)#4355L AS iade_adet#4356L, round(sum((cast((CASE WHEN (tur#3224 = satis) THEN 1 ELSE -1 END * adet#3222) as double) * birim_fiyat#3223))#4357, 2) AS net_ciro#4358, round(sum((cast((CASE WHEN (tur#3224 = satis) THEN 1 ELSE -1 END * adet#3222) as double) * (birim_fiyat#3223 - birim_maliyet#4255)))#4359, 2) AS brut_kar#4360]
+
+(12) Project
+Output [6]: [kategori#4253, satis_adet#4354L, iade_adet#4356L, net_ciro#4358, brut_kar#4360, round((cast(iade_adet#4356L as double) / cast(satis_adet#4354L as double)), 4) AS iade_orani#4366]
+Input [5]: [kategori#4253, satis_adet#4354L, iade_adet#4356L, net_ciro#4358, brut_kar#4360]
+
+(13) AdaptiveSparkPlan
+Output [6]: [kategori#4253, satis_adet#4354L, iade_adet#4356L, net_ciro#4358, brut_kar#4360, iade_orani#4366]
+Arguments: isFinalPlan=false
+
