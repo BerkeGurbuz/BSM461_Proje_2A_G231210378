@@ -1,0 +1,32 @@
+→ Kafka 'satislar_k_keb' · acks=all · idempotent=açık
+→ Kafka 'satislar_k_keb' konusuna saniyede ~40 olay · geç oranı 0.01 (en fazla 30 dk) · Ctrl+C ile dur
+  400 olay gönderildi · Kafka onayı 360 mesaj · teslim hatası 0 · bekleyen 43
+  800 olay gönderildi · Kafka onayı 760 mesaj · teslim hatası 0 · bekleyen 44
+  1.200 olay gönderildi · Kafka onayı 1.163 mesaj · teslim hatası 0 · bekleyen 44
+  1.600 olay gönderildi · Kafka onayı 1.566 mesaj · teslim hatası 0 · bekleyen 43
+  2.000 olay gönderildi · Kafka onayı 1.966 mesaj · teslim hatası 0 · bekleyen 43
+  2.400 olay gönderildi · Kafka onayı 2.366 mesaj · teslim hatası 0 · bekleyen 43
+  2.800 olay gönderildi · Kafka onayı 2.766 mesaj · teslim hatası 0 · bekleyen 43
+  3.200 olay gönderildi · Kafka onayı 3.166 mesaj · teslim hatası 0 · bekleyen 43
+  3.600 olay gönderildi · Kafka onayı 3.566 mesaj · teslim hatası 0 · bekleyen 43
+  4.000 olay gönderildi · Kafka onayı 3.967 mesaj · teslim hatası 0 · bekleyen 43
+  4.400 olay gönderildi · Kafka onayı 4.367 mesaj · teslim hatası 0 · bekleyen 43
+  4.800 olay gönderildi · Kafka onayı 4.767 mesaj · teslim hatası 0 · bekleyen 43
+  5.200 olay gönderildi · Kafka onayı 5.170 mesaj · teslim hatası 0 · bekleyen 44
+  5.600 olay gönderildi · Kafka onayı 5.572 mesaj · teslim hatası 0 · bekleyen 43
+  6.000 olay gönderildi · Kafka onayı 5.972 mesaj · teslim hatası 0 · bekleyen 43
+  6.400 olay gönderildi · Kafka onayı 6.373 mesaj · teslim hatası 0 · bekleyen 43
+  6.800 olay gönderildi · Kafka onayı 6.775 mesaj · teslim hatası 0 · bekleyen 44
+  7.200 olay gönderildi · Kafka onayı 7.176 mesaj · teslim hatası 0 · bekleyen 43
+  7.600 olay gönderildi · Kafka onayı 7.578 mesaj · teslim hatası 0 · bekleyen 43
+  8.000 olay gönderildi · Kafka onayı 7.979 mesaj · teslim hatası 0 · bekleyen 43
+  8.400 olay gönderildi · Kafka onayı 8.379 mesaj · teslim hatası 0 · bekleyen 43
+  8.800 olay gönderildi · Kafka onayı 8.780 mesaj · teslim hatası 0 · bekleyen 43
+  9.200 olay gönderildi · Kafka onayı 9.182 mesaj · teslim hatası 0 · bekleyen 43
+  9.600 olay gönderildi · Kafka onayı 9.585 mesaj · teslim hatası 0 · bekleyen 43
+  10.000 olay gönderildi · Kafka onayı 9.987 mesaj · teslim hatası 0 · bekleyen 43
+  10.400 olay gönderildi · Kafka onayı 10.387 mesaj · teslim hatası 0 · bekleyen 43
+  10.800 olay gönderildi · Kafka onayı 10.787 mesaj · teslim hatası 0 · bekleyen 43
+  11.200 olay gönderildi · Kafka onayı 11.187 mesaj · teslim hatası 0 · bekleyen 43
+  11.600 olay gönderildi · Kafka onayı 11.587 mesaj · teslim hatası 0 · bekleyen 43
+✓ toplam 12.000 olay · Kafka onayı 12.028 mesaj · teslim hatası 0 · kuyrukta kalan 0

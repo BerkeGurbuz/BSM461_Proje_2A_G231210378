@@ -1,0 +1,5 @@
+OLCUM|Z11 s3 satis_olaylar: kesintili surum v5 ile normal surum v6 farkli satir|0|satir|1|v5 2026-12-08 12:24:23 2988043 satir; v6 2026-12-08 12:26:28 2988043 satir
+OLCUM|Z11 s3 t1_urun: kesintili surum v5 ile normal surum v6 farkli satir|0|satir|1|v5 2026-12-08 12:25:41 500 satir; v6 2026-12-08 12:26:33 500 satir
+OLCUM|Z11 s3 t1_kategori: kesintili surum v5 ile normal surum v6 farkli satir|0|satir|1|v5 2026-12-08 12:25:43 8 satir; v6 2026-12-08 12:26:35 8 satir
+OLCUM|Z11 s3 t2_gun_saat: kesintili surum v5 ile normal surum v6 farkli satir|0|satir|1|v5 2026-12-08 12:25:49 98 satir; v6 2026-12-08 12:26:41 98 satir
+OLCUM|Z11 s3 t2_magaza: kesintili surum v5 ile normal surum v6 farkli satir|0|satir|1|v5 2026-12-08 12:25:50 20 satir; v6 2026-12-08 12:26:42 20 satir

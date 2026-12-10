@@ -1,0 +1,15 @@
+AKIS BASLADI 13:48:25 ad=keb sorgular=['a1_stok', 'a2_w30', 'karantina'] watermark=30 minutes tetik=30 seconds
+ES_YENIDEN_DENEME 13:50:43 POST /_bulk · [Errno -3] Temporary failure in name resolution · 2 s sonra (beklenen 8/180 s)
+ES_YENIDEN_DENEME 13:50:49 POST /_bulk · [Errno -2] Name or service not known · 4 s sonra (beklenen 14/180 s)
+ES_YENIDEN_DENEME 13:50:57 POST /_bulk · [Errno -2] Name or service not known · 8 s sonra (beklenen 22/180 s)
+ES_YENIDEN_DENEME 13:51:01 POST /_bulk · [Errno -2] Name or service not known · 2 s sonra (beklenen 8/180 s)
+ES_YENIDEN_DENEME 13:51:11 POST /_bulk · [Errno -2] Name or service not known · 4 s sonra (beklenen 18/180 s)
+ES_YENIDEN_DENEME 13:51:12 POST /_bulk · [Errno -2] Name or service not known · 15 s sonra (beklenen 36/180 s)
+ES_YENIDEN_DENEME 13:51:23 POST /_bulk · [Errno -3] Temporary failure in name resolution · 8 s sonra (beklenen 30/180 s)
+ES_YENIDEN_DENEME 13:51:31 POST /_bulk · [Errno 111] Connection refused · 15 s sonra (beklenen 55/180 s)
+ES_YENIDEN_DENEME 13:51:35 POST /_bulk · [Errno 111] Connection refused · 15 s sonra (beklenen 42/180 s)
+OLCUM|Z8 keb a1_stok parti / girdi satiri / watermark ile dusen|19 / 12028 / 0|-|1|parti suresi ort 17.44 s, en cok 89.52 s; son durum satiri 12450
+OLCUM|Z8 keb a2_w30 parti / girdi satiri / watermark ile dusen|18 / 12028 / 0|-|1|parti suresi ort 19.94 s, en cok 80.16 s; son durum satiri 12158
+OLCUM|Z8 keb karantina parti / girdi satiri / watermark ile dusen|11 / 12028 / 0|-|1|parti suresi ort 2.16 s, en cok 4.93 s; son durum satiri 0
+OLCUM|Z11 keb ES yeniden denemede beklenen toplam sure|73|s|1|sinir 180 s/istek
+AKIS DURDU 13:58:26

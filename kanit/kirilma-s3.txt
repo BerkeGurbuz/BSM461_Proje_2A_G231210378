@@ -1,0 +1,20 @@
+15:23:46 toplu is basliyor
+15:24:24 toplu is sayim bitti, T1/T2 yazma asamasi -> docker compose stop s3
+ Container bsm461-s3 Stopping 
+ Container bsm461-s3 Stopped 
+15:25:13 docker compose start s3
+ Container bsm461-s3 Starting 
+ Container bsm461-s3 Started 
+15:25:25 s3 healthy
+15:25:55 toplu is cikti:
+OLCUM|Z5 temizleme + Delta yazma suresi|26.8|s|1|karantina + olay tablosu
+OLCUM|Z10 ham satir|3000000|satir|1|
+OLCUM|Z10 karantinaya alinan kirli kayit|6029|satir|1|%0.201
+OLCUM|Z10 ayiklanan tekrar (siparis_id)|5928|satir|1|dropDuplicates(siparis_id)
+OLCUM|Z10 temiz olay|2988043|satir|1|
+OLCUM|Z5 T1 hesap+yazma suresi|4.0|s|1|urun + kategori tablolari
+OLCUM|Z3 tekrar ayiklanmasaydi satis adedi fazlasi|16018|adet|1|ayiklanmis 8066372 / ayiklanmamis 8082390
+OLCUM|Z3 tekrar ayiklanmasaydi net ciro fazlasi|20778749.92|TL|1|%0.199
+OLCUM|Z5 T2 hesap+yazma suresi|3.8|s|1|gun_saat + magaza tablolari
+OLCUM|Z5 toplu is toplam suresi|119.4|s|1|okuma -> temizleme -> 6 Delta tablosu
+15:25:55 bitti

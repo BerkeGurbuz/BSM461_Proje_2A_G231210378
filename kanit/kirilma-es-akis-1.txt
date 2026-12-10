@@ -1,0 +1,160 @@
+AKIS BASLADI 12:15:11 ad=ke sorgular=['a1_stok', 'a2_w30'] watermark=30 minutes tetik=30 seconds
+12:17:36 ERROR MicroBatchExecution: Query a2_w30 [id = 563e2733-18fd-42ed-aa15-ae2aa369ffad, runId = cc124734-26d7-436a-99f3-d9f76c262763] terminated with error
+py4j.Py4JException: An exception was raised by the Python Proxy. Return Message: Traceback (most recent call last):
+  File "/usr/lib/python3.10/urllib/request.py", line 1348, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+  File "/usr/lib/python3.10/http/client.py", line 1283, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+  File "/usr/lib/python3.10/http/client.py", line 1329, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+  File "/usr/lib/python3.10/http/client.py", line 1278, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "/usr/lib/python3.10/http/client.py", line 1038, in _send_output
+    self.send(msg)
+  File "/usr/lib/python3.10/http/client.py", line 976, in send
+    self.connect()
+  File "/usr/lib/python3.10/http/client.py", line 942, in connect
+    self.sock = self._create_connection(
+  File "/usr/lib/python3.10/socket.py", line 824, in create_connection
+    for res in getaddrinfo(host, port, 0, SOCK_STREAM):
+  File "/usr/lib/python3.10/socket.py", line 955, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/spark/python/lib/py4j-0.10.9.7-src.zip/py4j/clientserver.py", line 617, in _call_proxy
+    return_value = getattr(self.pool[obj_id], method)(*params)
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/sql/utils.py", line 120, in call
+    raise e
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/sql/utils.py", line 117, in call
+    self.func(DataFrame(jdf, wrapped_session_jdf), batch_id)
+  File "/kit/is/akis_satis.py", line 164, in yaz
+    toplu_yaz("ciro", [dict(r.asDict(), sehir=SEHIR.get(r["magaza_id"])) for r in batch.collect()],
+  File "/kit/is/servis_es.py", line 77, in toplu_yaz
+    y = _istek("POST", "/_bulk", "\n".join(govde) + "\n", ndjson=True)
+  File "/kit/is/servis_es.py", line 40, in _istek
+    with urllib.request.urlopen(r, timeout=30) as y:
+  File "/usr/lib/python3.10/urllib/request.py", line 216, in urlopen
+    return opener.open(url, data, timeout)
+  File "/usr/lib/python3.10/urllib/request.py", line 519, in open
+    response = self._open(req, data)
+  File "/usr/lib/python3.10/urllib/request.py", line 536, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+  File "/usr/lib/python3.10/urllib/request.py", line 496, in _call_chain
+    result = func(*args)
+  File "/usr/lib/python3.10/urllib/request.py", line 1377, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+  File "/usr/lib/python3.10/urllib/request.py", line 1351, in do_open
+    raise URLError(err)
+urllib.error.URLError: <urlopen error [Errno -3] Temporary failure in name resolution>
+
+	at py4j.Protocol.getReturnValue(Protocol.java:476) ~[py4j-0.10.9.7.jar:?]
+	at py4j.reflection.PythonProxyHandler.invoke(PythonProxyHandler.java:108) ~[py4j-0.10.9.7.jar:?]
+	at jdk.proxy3.$Proxy49.call(Unknown Source) ~[?:?]
+	at org.apache.spark.sql.execution.streaming.sources.PythonForeachBatchHelper$.$anonfun$callForeachBatch$1(ForeachBatchSink.scala:53) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.sources.PythonForeachBatchHelper$.$anonfun$callForeachBatch$1$adapted(ForeachBatchSink.scala:53) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.sources.ForeachBatchSink.addBatch(ForeachBatchSink.scala:34) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runBatch$17(MicroBatchExecution.scala:732) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$6(SQLExecution.scala:125) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:201) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$1(SQLExecution.scala:108) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:66) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runBatch$16(MicroBatchExecution.scala:729) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken(ProgressReporter.scala:427) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken$(ProgressReporter.scala:425) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.StreamExecution.reportTimeTaken(StreamExecution.scala:67) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.runBatch(MicroBatchExecution.scala:729) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runActivatedStream$2(MicroBatchExecution.scala:286) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23) ~[scala-library-2.12.18.jar:?]
+	at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken(ProgressReporter.scala:427) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken$(ProgressReporter.scala:425) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.StreamExecution.reportTimeTaken(StreamExecution.scala:67) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runActivatedStream$1(MicroBatchExecution.scala:249) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.ProcessingTimeExecutor.execute(TriggerExecutor.scala:67) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.runActivatedStream(MicroBatchExecution.scala:239) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.StreamExecution.$anonfun$runStream$1(StreamExecution.scala:311) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23) ~[scala-library-2.12.18.jar:?]
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.StreamExecution.org$apache$spark$sql$execution$streaming$StreamExecution$$runStream(StreamExecution.scala:289) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.StreamExecution$$anon$1.$anonfun$run$1(StreamExecution.scala:211) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23) [scala-library-2.12.18.jar:?]
+	at org.apache.spark.JobArtifactSet$.withActiveJobArtifactState(JobArtifactSet.scala:94) [spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.StreamExecution$$anon$1.run(StreamExecution.scala:211) [spark-sql_2.12-3.5.3.jar:3.5.3]
+HATA a2_w30 An exception was raised by the Python Proxy. Return Message: Traceback (most recent call last):
+  File "/usr/lib/python3.10/urllib/request.py", line 1348, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+  File "/usr/lib/python3.10/http/client.py", line 1283, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+  File "/usr/lib/python3.10/http/client.py", line 1329, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+  File "/usr/lib/python3.10/http/client.py", line 1278, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "/usr/lib/python3.10/http/client.py", line 1038, in _send_output
+    self.send(msg)
+  File "/usr/lib/python3.10/http/client.py", line 976, in send
+    self.connect()
+  File "/usr/lib/python3.10/http/client.py", line 942, in connect
+    self.sock = self._create_connection(
+  File "/usr/lib/python3.10/socket.py", line 824, in create_connection
+    for res in getaddrinfo(host, port, 0, SOCK_STREAM):
+  File "/usr/lib/python3.10/socket.py", line 955, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/spark/python/lib/py4j-0.10.9.7-src.zip/py4j/clientserver.py", line 617, in _call_proxy
+    return_value = getattr(self.pool[obj_id], method)(*params)
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/sql/utils.py", line 120, in call
+    raise e
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/sql/utils.py", line 117, in call
+    self.func(DataFrame(jdf, wrapped_session_jdf), batch_id)
+  File "/kit/is/akis_satis.py", line 164, in yaz
+    toplu_yaz("ciro", [dict(r.asDict(), sehir=SEHIR.get(r["magaza_id"])) for r in batch.collect()],
+  File "/kit/is/servis_es.py", line 77, in toplu_yaz
+    y = _istek("POST", "/_bulk", "\n".join(govde) + "\n", ndjson=True)
+  File "/kit/is/servis_es.py", line 40, in _istek
+    with urllib.request.urlopen(r, timeout=30) as y:
+  File "/usr/lib/python3.10/urllib/request.py", line 216, in urlopen
+    return opener.open(url, data, timeout)
+  File "/usr/lib/python3.10/urllib/request.py", line 519, in open
+    response = self._open(req, data)
+  File "/usr/lib/python3.10/urllib/request.py", line 536, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+  File "/usr/lib/python3.10/urllib/request.py", line 496, in _call_chain
+    result = func(*args)
+  File "/usr/lib/python3.10/urllib/request.py", line 1377, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+  File "/usr/lib/python3.10/urllib/request.py", line 1351, in do_open
+    raise URLError(err)
+urllib.error.URLError: <urlopen error [Errno -3] Temporary failure in name resolution>
+
+=== Streaming Query ===
+Identifier: a2_w30 [id = 563e2733-18fd-42ed-aa15-ae2aa369ffad, runId = cc124734-26d7-436a-99f3-d9f76c262763]
+Current Committed Offsets: {KafkaV2[Subscribe[satislar_k_ke]]: {"satislar_k_ke":{"2":727,"1":807,"0":432}}}
+Current Available Offsets: {KafkaV2[Subscribe[satislar_k_ke]]: {"satislar_k_ke":{"2":1134,"1":1310,"0":722}}}
+
+Current State: ACTIVE
+Thread State: RUNNABLE
+
+Logical Plan:
+WriteToMicroBatchDataSourceV1 ForeachBatchSink, 563e2733-18fd-42ed-aa15-ae2aa369ffad, [queryName=a2_w30, checkpointLocation=s3a://islenmis/_checkpoint/akis/ke/a2_w30], Update
++- Project [w#154-T1800000ms.start AS pencere#175, magaza_id#27, ciro#164, olay_sayisi#166L, son_kafka_zamani#168]
+   +- Aggregate [window#169-T1800000ms, magaza_id#27], [window#169-T1800000ms AS w#154-T1800000ms, magaza_id#27, round(sum((cast((CASE WHEN (tur#31 = satis) THEN 1 WHEN (tur#31 = iade) THEN -1 ELSE 0 END * adet#29) as double) * birim_fiyat#30)), 2) AS ciro#164, count(1) AS olay_sayisi#166L, max(islem_zamani#22) AS son_kafka_zamani#168]
+      +- Project [named_struct(start, knownnullable(precisetimestampconversion(((precisetimestampconversion(olay_zamani#40-T1800000ms, TimestampType, LongType) - CASE WHEN (((precisetimestampconversion(olay_zamani#40-T1800000ms, TimestampType, LongType) - 0) % 300000000) < cast(0 as bigint)) THEN (((precisetimestampconversion(olay_zamani#40-T1800000ms, TimestampType, LongType) - 0) % 300000000) + 300000000) ELSE ((precisetimestampconversion(olay_zamani#40-T1800000ms, TimestampType, LongType) - 0) % 300000000) END) - 0), LongType, TimestampType)), end, knownnullable(precisetimestampconversion((((precisetimestampconversion(olay_zamani#40-T1800000ms, TimestampType, LongType) - CASE WHEN (((precisetimestampconversion(olay_zamani#40-T1800000ms, TimestampType, LongType) - 0) % 300000000) < cast(0 as bigint)) THEN (((precisetimestampconversion(olay_zamani#40-T1800000ms, TimestampType, LongType) - 0) % 300000000) + 300000000) ELSE ((precisetimestampconversion(olay_zamani#40-T1800000ms, TimestampType, LongType) - 0) % 300000000) END) - 0) + 300000000), LongType, TimestampType))) AS window#169-T1800000ms, olay_zamani#40-T1800000ms, siparis_id#26, magaza_id#27, urun_id#28, adet#29, birim_fiyat#30, tur#31, islem_zamani#22]
+         +- Filter isnotnull(olay_zamani#40-T1800000ms)
+            +- Deduplicate [siparis_id#26, olay_zamani#40-T1800000ms]
+               +- EventTimeWatermark olay_zamani#40: timestamp, 30 minutes
+                  +- Filter (((((((tur#31 IN (satis,iade,stok_girisi) AND isnotnull(olay_zamani#40)) AND isnotnull(siparis_id#26)) AND isnotnull(magaza_id#27)) AND isnotnull(urun_id#28)) AND isnotnull(adet#29)) AND isnotnull(birim_fiyat#30)) AND isnotnull(tur#31))
+                     +- Project [to_timestamp(olay_zamani#25, None, TimestampType, Some(Etc/UTC), false) AS olay_zamani#40, siparis_id#26, magaza_id#27, urun_id#28, adet#29, birim_fiyat#30, tur#31, islem_zamani#22]
+                        +- Project [o#21.olay_zamani AS olay_zamani#25, o#21.siparis_id AS siparis_id#26, o#21.magaza_id AS magaza_id#27, o#21.urun_id AS urun_id#28, o#21.adet AS adet#29, o#21.birim_fiyat AS birim_fiyat#30, o#21.tur AS tur#31, islem_zamani#22]
+                           +- Project [from_json(StructField(olay_zamani,StringType,true), StructField(siparis_id,StringType,true), StructField(magaza_id,IntegerType,true), StructField(urun_id,IntegerType,true), StructField(adet,IntegerType,true), StructField(birim_fiyat,DoubleType,true), StructField(tur,StringType,true), cast(value#8 as string), Some(Etc/UTC)) AS o#21, timestamp#12 AS islem_zamani#22]
+                              +- StreamingDataSourceV2Relation [key#7, value#8, topic#9, partition#10, offset#11L, timestamp#12, timestampType#13], org.apache.spark.sql.kafka010.KafkaSourceProvider$KafkaScan@6dff46e3, KafkaV2[Subscribe[satislar_k_ke]]
+
+OLCUM|Z8 ke a1_stok parti / girdi satiri / watermark ile dusen|5 / 3166 / 0|-|1|parti suresi ort 16.07 s, en cok 25.46 s; son durum satiri 3516
+OLCUM|Z8 ke a2_w30 parti / girdi satiri / watermark ile dusen|3 / 1966 / 0|-|1|parti suresi ort 24.91 s, en cok 30.61 s; son durum satiri 2020
+AKIS DURDU 12:17:36

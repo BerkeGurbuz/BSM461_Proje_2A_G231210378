@@ -1,0 +1,41 @@
+Created topic satislar_k_ke.
+15:17:11 docker compose stop elasticsearch
+ Container bsm461-es Stopping 
+ Container bsm461-es Stopped 
+15:18:14 akis durumu (ES kapaliyken): 1 durdu satiri
+15:18:14 docker compose start elasticsearch
+ Container bsm461-es Starting 
+ Container bsm461-es Started 
+15:18:31 ES saglikli
+15:18:31 akis durmus -> ayni checkpoint ile yeniden baslatiliyor
+AKIS BASLADI 12:15:11 ad=ke sorgular=['a1_stok', 'a2_w30'] watermark=30 minutes tetik=30 seconds
+    raise URLError(err)
+urllib.error.URLError: <urlopen error [Errno -3] Temporary failure in name resolution>
+HATA a2_w30 An exception was raised by the Python Proxy. Return Message: Traceback (most recent call last):
+    raise URLError(err)
+urllib.error.URLError: <urlopen error [Errno -3] Temporary failure in name resolution>
+OLCUM|Z8 ke a1_stok parti / girdi satiri / watermark ile dusen|5 / 3166 / 0|-|1|parti suresi ort 16.07 s, en cok 25.46 s; son durum satiri 3516
+OLCUM|Z8 ke a2_w30 parti / girdi satiri / watermark ile dusen|3 / 1966 / 0|-|1|parti suresi ort 24.91 s, en cok 30.61 s; son durum satiri 2020
+AKIS DURDU 12:17:36
+AKIS BASLADI 12:20:53 ad=ke sorgular=['a1_stok', 'a2_w30'] watermark=30 minutes tetik=30 seconds
+OLCUM|Z8 ke a1_stok parti / girdi satiri / watermark ile dusen|5 / 8862 / 0|-|1|parti suresi ort 14.92 s, en cok 31.17 s; son durum satiri 12450
+OLCUM|Z8 ke a2_w30 parti / girdi satiri / watermark ile dusen|5 / 10062 / 0|-|1|parti suresi ort 15.72 s, en cok 31.78 s; son durum satiri 12162
+AKIS DURDU 12:23:23
+OLCUM|Z8 ke kafka mesaj|12028|mesaj|1|
+OLCUM|Z8 ke kirli mesaj|25|mesaj|1|%0.21
+OLCUM|Z8 ke tekrar mesaj (siparis_id+olay_zamani)|28|mesaj|1|%0.23
+OLCUM|Z8 ke tekil gecerli olay|11975|olay|1|
+OLCUM|Z8 ke gec olay (gecikme > 10 s)|120|olay|1|%1.00; > 2 dk: 114; > 30 dk: 0; en gec 30.0 dk
+── Kafka bölüm dağılımı (anahtar = urun_id) ──
+   bölüm 0: 2702 mesaj (%22.5)
+   bölüm 1: 5005 mesaj (%41.6)
+   bölüm 2: 4321 mesaj (%35.9)
+OLCUM|Z8 ke en dolu bolum / ortalama|1.25|kat|1|3 bolum
+OLCUM|Z8 ke A2 w30 sayilan olay|11975|olay|1|beklenen 11975 (tekil); eksik 0 (%0.000); fazla 0; ciro 42042235.38
+OLCUM|Z8 ke A2 w30 hatali pencere x magaza|0|satir|1|toplam 110 satir
+OLCUM|Z8 ke A1 stogu hatali urun|0|urun|1|488 urun; tabloda 20'nin altinda 18 urun
+OLCUM|Z8 ke A1 dedup olmasaydi toplam stok sapmasi|206|adet|1|tum urunlerde |dogru - tekrarli| toplami
+OLCUM|Z8 ke ES ile Delta stogu farkli urun|0|urun|1|Delta 488 urun, ES 488 belge
+OLCUM|Z8 ke A1 uyari sayisi|24|uyari|1|24 farkli urun
+OLCUM|Z8 ke A1 uyari gecikmesi p50 / p95 / max|47.0 / 208.3 / 210.3|s|1|uyari_zamani - urunun partideki son olayinin Kafka'ya ulasmasi; kart siniri 120 s
+15:23:46 bitti

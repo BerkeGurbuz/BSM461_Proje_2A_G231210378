@@ -1,0 +1,39 @@
+%4|1796731591.053|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Disconnected (after 90108ms in state UP)
+%3|1796731591.055|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Connect to ipv4#172.18.0.3:29092 failed: Connection refused (after 1ms in state CONNECT)
+%3|1796731591.323|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Connect to ipv4#172.18.0.3:29092 failed: Connection refused (after 0ms in state CONNECT, 1 identical error(s) suppressed)
+%3|1796731600.512|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Failed to resolve 'kafka:29092': Temporary failure in name resolution (after 8002ms in state CONNECT)
+%3|1796731627.520|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Failed to resolve 'kafka:29092': Temporary failure in name resolution (after 8002ms in state CONNECT, 3 identical error(s) suppressed)
+%3|1796731653.518|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Connect to ipv4#172.18.0.3:29092 failed: Connection refused (after 4001ms in state CONNECT)
+%3|1796731663.517|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Connect to ipv4#172.18.0.3:29092 failed: Connection refused (after 0ms in state CONNECT, 1 identical error(s) suppressed)
+→ Kafka 'satislar_k_kk' · acks=all · idempotent=açık
+→ Kafka 'satislar_k_kk' konusuna saniyede ~40 olay · geç oranı 0.01 (en fazla 30 dk) · Ctrl+C ile dur
+  400 olay gönderildi
+  800 olay gönderildi
+  1.200 olay gönderildi
+  1.600 olay gönderildi
+  2.000 olay gönderildi
+  2.400 olay gönderildi
+  2.800 olay gönderildi
+  3.200 olay gönderildi
+  3.600 olay gönderildi
+  4.000 olay gönderildi
+  4.400 olay gönderildi
+  4.800 olay gönderildi
+  5.200 olay gönderildi
+  5.600 olay gönderildi
+  6.000 olay gönderildi
+  6.400 olay gönderildi
+  6.800 olay gönderildi
+  7.200 olay gönderildi
+  7.600 olay gönderildi
+  8.000 olay gönderildi
+  8.400 olay gönderildi
+  8.800 olay gönderildi
+  9.200 olay gönderildi
+  9.600 olay gönderildi
+  10.000 olay gönderildi
+  10.400 olay gönderildi
+  10.800 olay gönderildi
+  11.200 olay gönderildi
+  11.600 olay gönderildi
+✓ toplam 12.000 olay

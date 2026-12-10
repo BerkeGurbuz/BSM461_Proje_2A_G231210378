@@ -1,0 +1,5 @@
+AKIS BASLADI 13:59:10 ad=kkb sorgular=['a1_stok', 'a2_w30', 'karantina'] watermark=30 minutes tetik=30 seconds
+OLCUM|Z8 kkb a1_stok parti / girdi satiri / watermark ile dusen|19 / 12028 / 0|-|1|parti suresi ort 17.13 s, en cok 82.38 s; son durum satiri 12450
+OLCUM|Z8 kkb a2_w30 parti / girdi satiri / watermark ile dusen|19 / 12028 / 0|-|1|parti suresi ort 15.31 s, en cok 76.92 s; son durum satiri 12060
+OLCUM|Z8 kkb karantina parti / girdi satiri / watermark ile dusen|10 / 12028 / 0|-|1|parti suresi ort 7.87 s, en cok 60.09 s; son durum satiri 0
+AKIS DURDU 14:09:11

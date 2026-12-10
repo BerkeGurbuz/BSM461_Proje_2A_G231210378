@@ -1,0 +1,30 @@
+Created topic satislar_k_kk.
+15:06:30 docker compose stop kafka
+ Container bsm461-kafka Stopping 
+ Container bsm461-kafka Stopped 
+15:07:32 docker compose start kafka
+ Container bsm461-kafka Starting 
+ Container bsm461-kafka Started 
+15:07:57 kafka healthy
+15:10:00 uretici bitti: ✓ toplam 12.000 olay
+AKIS BASLADI 12:04:30 ad=kk sorgular=['a1_stok', 'a2_w30'] watermark=30 minutes tetik=30 seconds
+OLCUM|Z8 kk a1_stok parti / girdi satiri / watermark ile dusen|19 / 12028 / 0|-|1|parti suresi ort 15.92 s, en cok 98.53 s; son durum satiri 12450
+OLCUM|Z8 kk a2_w30 parti / girdi satiri / watermark ile dusen|20 / 12028 / 0|-|1|parti suresi ort 14.42 s, en cok 68.87 s; son durum satiri 12058
+AKIS DURDU 12:14:30
+OLCUM|Z8 kk kafka mesaj|12028|mesaj|1|
+OLCUM|Z8 kk kirli mesaj|25|mesaj|1|%0.21
+OLCUM|Z8 kk tekrar mesaj (siparis_id+olay_zamani)|28|mesaj|1|%0.23
+OLCUM|Z8 kk tekil gecerli olay|11975|olay|1|
+OLCUM|Z8 kk gec olay (gecikme > 10 s)|120|olay|1|%1.00; > 2 dk: 114; > 30 dk: 0; en gec 30.0 dk
+── Kafka bölüm dağılımı (anahtar = urun_id) ──
+   bölüm 0: 2702 mesaj (%22.5)
+   bölüm 1: 5005 mesaj (%41.6)
+   bölüm 2: 4321 mesaj (%35.9)
+OLCUM|Z8 kk en dolu bolum / ortalama|1.25|kat|1|3 bolum
+OLCUM|Z8 kk A2 w30 sayilan olay|11975|olay|1|beklenen 11975 (tekil); eksik 0 (%0.000); fazla 0; ciro 42042235.38
+OLCUM|Z8 kk A2 w30 hatali pencere x magaza|0|satir|1|toplam 107 satir
+OLCUM|Z8 kk A1 stogu hatali urun|0|urun|1|488 urun; tabloda 20'nin altinda 18 urun
+OLCUM|Z8 kk A1 dedup olmasaydi toplam stok sapmasi|206|adet|1|tum urunlerde |dogru - tekrarli| toplami
+OLCUM|Z8 kk A1 uyari sayisi|24|uyari|1|24 farkli urun
+OLCUM|Z8 kk A1 uyari gecikmesi p50 / p95 / max|6.4 / 29.7 / 40.7|s|1|uyari_zamani - urunun partideki son olayinin Kafka'ya ulasmasi; kart siniri 120 s
+15:14:55 bitti
